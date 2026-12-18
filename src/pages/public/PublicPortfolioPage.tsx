@@ -19,7 +19,6 @@ export function PublicPortfolioPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setStatus('loading');
     setError(null);
     getPublicPortfolioBySlug(slug)
       .then((portfolio) => {
@@ -75,7 +74,10 @@ export function PublicPortfolioPage() {
         <button
           type="button"
           className="btn btn--secondary"
-          onClick={() => setReloadKey((key) => key + 1)}
+          onClick={() => {
+            setStatus('loading');
+            setReloadKey((key) => key + 1);
+          }}
         >
           Try again
         </button>

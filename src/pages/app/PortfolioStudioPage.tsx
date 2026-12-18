@@ -39,7 +39,6 @@ export function PortfolioStudioPage() {
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
-    setStatus('loading');
     setLoadError(null);
 
     Promise.all([
@@ -176,7 +175,10 @@ export function PortfolioStudioPage() {
               <button
                 type="button"
                 className="btn btn--secondary"
-                onClick={() => setReloadKey((key) => key + 1)}
+                onClick={() => {
+                  setStatus('loading');
+                  setReloadKey((key) => key + 1);
+                }}
               >
                 Try again
               </button>
