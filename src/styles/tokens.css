@@ -1,0 +1,110 @@
+/* --------------------------------------------------------------------------
+   Design tokens — single source of truth for colour, type, spacing & motion.
+   Palette values come from the master design system. A few darker/lighter
+   companions exist purely to keep small text above WCAG AA contrast.
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Core palette */
+  --color-canvas: #f3f0e8;
+  --color-canvas-deep: #eae6db;
+  --color-surface: #faf9f5;
+  --color-paper: #fcfbf7;
+  --color-ink: #171916;
+  --color-ink-soft: #2c2e29;
+
+  /* Secondary text: the palette's #77766E is reserved for large / decorative
+     copy. Body-sized secondary copy uses the AA-compliant tone below. */
+  --color-text-secondary: #77766e;
+  --color-text-muted: #63625b;
+  --color-text-faint: #8a887e;
+
+  /* Accents */
+  --color-sage: #75836a;
+  --color-sage-deep: #56634d;
+  --color-sage-wash: #e4e8db;
+  --color-sage-tint: #eef0e7;
+  --color-terracotta: #b66b4b;
+  --color-terracotta-deep: #9a5437;
+  --color-terracotta-wash: #f0dfd4;
+
+  /* Destructive actions and errors — a deeper terracotta that clears AA on
+     both paper and ivory. */
+  --color-danger: #9a3e26;
+  --color-danger-hover: #7f311d;
+  --color-danger-wash: #f6e6de;
+  --color-danger-border: #e3bfae;
+
+  /* Lines */
+  --color-border: #dfddd4;
+  --color-border-strong: #c8c5b8;
+  --color-border-ink: rgba(23, 25, 22, 0.16);
+
+  /* Dark surfaces */
+  --color-dark: #171916;
+  --color-dark-raised: #20231e;
+  --color-dark-border: #34372f;
+  --color-on-dark: #f3f0e8;
+  --color-on-dark-muted: #b0afa5;
+  --color-on-dark-sage: #b8c3ac;
+  --color-on-dark-terracotta: #e0a486;
+
+  /* Typography */
+  --font-display: 'Manrope Variable', 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
+  --font-editorial: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.125rem, 0.95rem + 0.5vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.25rem + 1.8vw, 2.4rem);
+  --text-h2: clamp(2.1rem, 1.35rem + 2.9vw, 3.6rem);
+  --text-h1: clamp(2.7rem, 1.35rem + 5.1vw, 5rem);
+
+  /* Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --header-height: 72px;
+  --section-space: clamp(4.5rem, 8.5vw, 8rem);
+
+  /* Shape — deliberately restrained */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-paper:
+    0 1px 1px rgba(23, 25, 22, 0.06),
+    0 2px 4px rgba(23, 25, 22, 0.04),
+    0 22px 44px -18px rgba(23, 25, 22, 0.24);
+  --shadow-paper-lifted:
+    0 2px 2px rgba(23, 25, 22, 0.06),
+    0 6px 10px rgba(23, 25, 22, 0.05),
+    0 34px 60px -22px rgba(23, 25, 22, 0.32);
+  --shadow-soft: 0 16px 36px -22px rgba(23, 25, 22, 0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 640ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-grain: 80;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 64px;
+  }
+}

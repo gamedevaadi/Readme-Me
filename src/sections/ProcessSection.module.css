@@ -1,0 +1,341 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 3.5vw, 3.5rem);
+}
+
+.step {
+  display: flex;
+  min-width: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.stepInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 480px;
+}
+
+.stepHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.stepNumber {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.1rem, 1.7rem + 1vw, 2.7rem);
+  line-height: 1;
+  color: var(--color-terracotta-deep);
+}
+
+.stepOf {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.stepTitle {
+  margin-top: 1.35rem;
+  max-width: 15ch;
+  font-size: clamp(1.35rem, 1.12rem + 0.7vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.stepDesc {
+  margin-top: 0.85rem;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.artifact {
+  margin-top: auto;
+  padding-top: 2.25rem;
+}
+
+/* ---------- Shared artifact panel ---------- */
+
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background: var(--color-canvas);
+}
+
+/* ---------- Step 1 · import ledger ---------- */
+
+.sourcePanel {
+  background: var(--color-canvas);
+}
+
+.sourceRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+}
+
+.sourceRow + .sourceRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.sourceName {
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.sourceDetail {
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sourceState {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  white-space: nowrap;
+}
+
+.sourceState i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sage);
+}
+
+.sourceStateOpen {
+  color: var(--color-terracotta-deep);
+}
+
+.sourceStateOpen i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-terracotta-deep);
+}
+
+/* ---------- Step 2 · interview ---------- */
+
+.chatPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.15rem 1rem;
+}
+
+.chatPrompt {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--color-sage);
+}
+
+.chatAnswer {
+  margin-left: 1.5rem;
+  padding: 0.75rem 0.9rem 0.8rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-terracotta);
+}
+
+.chatMeta {
+  font-family: var(--font-body);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.chatQuestion {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.chatReply {
+  margin-top: 0.4rem;
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  line-height: 1.38;
+  color: var(--color-ink-soft);
+}
+
+.chatProgress {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.chatProgress span {
+  flex: 1;
+  height: 3px;
+  background: var(--color-border-strong);
+}
+
+.chatProgress span[data-on] {
+  background: var(--color-sage);
+}
+
+/* ---------- Step 3 · generated resume ---------- */
+
+.resultPanel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ebe7dc 0%, #e6e2d6 100%);
+}
+
+.resultSheet {
+  width: 72%;
+  margin: 1.5rem auto 0;
+  padding: 1.05rem 1.05rem 1.1rem;
+  background: var(--color-paper);
+  border: 1px solid rgba(23, 25, 22, 0.1);
+  border-bottom: 0;
+  box-shadow: 0 -12px 28px -22px rgba(23, 25, 22, 0.4);
+}
+
+.resultName {
+  font-family: var(--font-editorial);
+  font-size: 1.32rem;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+.resultRole {
+  margin-top: 0.28rem;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.resultRule {
+  display: block;
+  height: 2px;
+  margin-top: 0.65rem;
+  background: var(--color-ink);
+  box-shadow: 0 3px 0 -1px var(--color-paper), 0 4px 0 -1px var(--color-ink);
+}
+
+.resultLines {
+  display: grid;
+  gap: 0.32rem;
+  margin-top: 0.85rem;
+}
+
+.resultLines span {
+  display: block;
+  height: 3px;
+  border-radius: 1px;
+  background: #d9d5ca;
+}
+
+.resultLabel {
+  margin-top: 0.8rem;
+  font-family: var(--font-editorial);
+  font-size: 0.82rem;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.resultLabel::after {
+  content: '';
+  display: inline-block;
+  width: 62%;
+  height: 1px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  background: #cfcabb;
+}
+
+.resultBar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.resultDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-sage-deep);
+}
+
+.resultBarText {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.resultFormat {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 940px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.75rem;
+  }
+
+  .stepInner {
+    min-height: 0;
+  }
+
+  .stepTitle,
+  .stepDesc {
+    max-width: 46ch;
+  }
+
+  .artifact {
+    margin-top: 0;
+    padding-top: 1.75rem;
+    max-width: 440px;
+  }
+}

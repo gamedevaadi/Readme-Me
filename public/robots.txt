@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /sign-in
+Disallow: /sign-up
+
+# Replace the origin below with the deployed origin.
+Sitemap: https://your-domain.example/sitemap.xml

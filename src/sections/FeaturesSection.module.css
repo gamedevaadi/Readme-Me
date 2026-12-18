@@ -1,0 +1,1031 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--color-canvas);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.github {
+  grid-column: span 7;
+  min-height: 548px;
+}
+
+.linkedin {
+  grid-column: span 5;
+  min-height: 548px;
+  background: var(--color-sage-tint);
+  border-color: #d6dbcd;
+}
+
+.interview {
+  grid-column: span 4;
+}
+
+.resume {
+  grid-column: span 4;
+  color: var(--color-on-dark);
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+.pdf {
+  grid-column: span 4;
+  background: var(--color-terracotta-wash);
+  border-color: #e1cabb;
+}
+
+.portfolio {
+  grid-column: span 12;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding: 0 0 0 clamp(1.5rem, 2.4vw, 2.25rem);
+  background: var(--color-sage-wash);
+  border-color: #ccd5c0;
+}
+
+/* ---------- Shared card copy ---------- */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.35rem, 1.1rem + 0.75vw, 1.78rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+
+.desc {
+  margin-top: 0.75rem;
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.64;
+  color: var(--color-text-muted);
+}
+
+.visual {
+  margin-top: auto;
+  padding-top: 2rem;
+  min-width: 0;
+}
+
+.portfolio .eyebrow {
+  color: var(--color-sage-deep);
+}
+
+.resume .eyebrow {
+  color: var(--color-on-dark-sage);
+}
+
+.resume .desc {
+  color: var(--color-on-dark-muted);
+}
+
+/* ---------- 01 · GitHub import ---------- */
+
+.githubVisual {
+  position: relative;
+}
+
+.ghPanel {
+  padding: 1.1rem 1.2rem 0.9rem;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.ghHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.ghHandle {
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ghStatus {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  white-space: nowrap;
+}
+
+.ghStatus i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sage);
+}
+
+.heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(2px, 0.36vw, 5px);
+}
+
+.heatmap span {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: #e8e4d9;
+}
+
+.heatmap span[data-level='1'],
+.ghLegend i[data-level='1'] {
+  background: #c8d1bd;
+}
+
+.heatmap span[data-level='2'],
+.ghLegend i[data-level='2'] {
+  background: #a6b498;
+}
+
+.heatmap span[data-level='3'],
+.ghLegend i[data-level='3'] {
+  background: #7e8f71;
+}
+
+.heatmap span[data-level='4'],
+.ghLegend i[data-level='4'] {
+  background: #56634d;
+}
+
+.ghLegend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.28rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.ghLegend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: #e8e4d9;
+}
+
+.ghLegend span:first-child {
+  margin-right: 0.25rem;
+}
+
+.ghLegend span:last-child {
+  margin-left: 0.25rem;
+}
+
+.ghRepos {
+  position: relative;
+  width: min(330px, 76%);
+  margin: -1rem 0 0 auto;
+  padding: 0.9rem 1rem 0.55rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.ghReposTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.ghReposTitle span {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.ghRepo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ghRepo:last-child {
+  border-bottom: 0;
+}
+
+.ghRepoName {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.ghRepoMeta {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 02 · LinkedIn import ---------- */
+
+.liVisual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.liDoc {
+  width: 76%;
+  padding: 1.15rem 1.15rem 1.2rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-1.6deg);
+}
+
+.liDocHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.liDocBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  clip-path: polygon(0 0, 70% 0, 100% 24%, 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-terracotta-deep);
+}
+
+.liDocName {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.liDocFile {
+  margin-top: 0.15rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.liDocRule {
+  display: block;
+  height: 1px;
+  margin: 0.9rem 0 0.8rem;
+  background: var(--color-border);
+}
+
+.liDocLines {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.liDocLines span {
+  display: block;
+  height: 5px;
+  border-radius: 1px;
+  background: #e6e2d7;
+}
+
+.liDocLines span[data-accent] {
+  background: var(--color-sage-wash);
+}
+
+.liFields {
+  align-self: flex-end;
+  width: 88%;
+  margin-top: -0.15rem;
+  padding: 0.95rem 1.05rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-sage);
+}
+
+.liFieldsTitle {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.liField {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.36rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-ink);
+}
+
+.liCheck {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--color-sage-deep);
+  background: var(--color-sage-wash);
+}
+
+.liNote {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 03 · AI interview ---------- */
+
+.ivVisual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ivPrompt {
+  padding: 1rem 1.05rem 1.05rem;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-sage);
+}
+
+.ivAnswer {
+  margin-left: 1.25rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-terracotta);
+}
+
+.ivMeta {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ivQuestion {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+  color: var(--color-ink);
+}
+
+.ivReply {
+  margin-top: 0.4rem;
+  font-family: var(--font-editorial);
+  font-size: 1.13rem;
+  line-height: 1.36;
+  color: var(--color-ink-soft);
+}
+
+.ivDots {
+  display: flex;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+}
+
+.ivDots span {
+  width: 18px;
+  height: 3px;
+  background: var(--color-border-strong);
+}
+
+.ivDots span[data-on] {
+  background: var(--color-sage);
+}
+
+/* ---------- 04 · Resume generation (dark) ---------- */
+
+.rsVisual {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  /* The sheet slips past the card's lower edge; the notes stay inside. */
+  padding-bottom: 0.5rem;
+}
+
+.rsSheet {
+  flex: none;
+  width: 54%;
+  margin-bottom: -6rem;
+  padding: 1rem 0.95rem 1.8rem;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0 26px 40px -24px rgba(0, 0, 0, 0.75);
+  transform: rotate(-2.4deg);
+  transform-origin: bottom left;
+}
+
+.rsName {
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  line-height: 1.05;
+}
+
+.rsRole {
+  margin-top: 0.28rem;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.rsRule {
+  display: block;
+  height: 1.5px;
+  margin: 0.55rem 0 0.65rem;
+  background: var(--color-ink);
+}
+
+.rsLine {
+  display: block;
+  height: 3px;
+  margin-top: 0.3rem;
+  border-radius: 1px;
+  background: #dcd8cd;
+}
+
+.rsLabel {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-editorial);
+  font-size: 0.76rem;
+  line-height: 1;
+}
+
+.rsNotes {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding-top: 2.5rem;
+}
+
+.rsNotes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--color-on-dark-muted);
+}
+
+.rsNotes svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--color-on-dark-sage);
+}
+
+/* ---------- 05 · PDF export ---------- */
+
+.pdfVisual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pdfFile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid #e0cabb;
+  box-shadow: 0 16px 30px -24px rgba(74, 34, 16, 0.45);
+}
+
+.pdfBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  background: var(--color-paper);
+  border: 1px solid #d9c6b8;
+  clip-path: polygon(0 0, 70% 0, 100% 24%, 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-terracotta-deep);
+}
+
+.pdfInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.pdfName {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfMeta {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.pdfSpecs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(154, 84, 55, 0.26);
+}
+
+.pdfSpecs div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-top: 0.7rem;
+}
+
+.pdfSpecs span {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.pdfSpecs strong {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- 06 · Portfolio strip ---------- */
+
+.portfolioCopy {
+  flex: 1 1 48%;
+  min-width: 0;
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.portfolioTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 0.9rem;
+}
+
+.premiumTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-canvas);
+  background: var(--color-ink);
+}
+
+.premiumTag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-on-dark-terracotta);
+}
+
+.portfolioTitle {
+  margin-top: 1rem;
+  font-size: clamp(1.55rem, 1.15rem + 1.3vw, 2.3rem);
+  letter-spacing: -0.036em;
+}
+
+.portfolioDesc {
+  max-width: 44ch;
+  font-size: 1rem;
+}
+
+.portfolioLink {
+  margin-top: 1.1rem;
+}
+
+.ptMini {
+  flex: 0 0 48%;
+  align-self: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: var(--radius-md) 0 0 0;
+  box-shadow: -20px 24px 42px -34px rgba(23, 25, 22, 0.5);
+}
+
+.ptChrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.65rem 0.85rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ptChrome > span {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.ptUrl {
+  flex: 1;
+  margin-left: 0.55rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  background: var(--color-canvas);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ptSite {
+  padding: 1.15rem 1.3rem 1.4rem;
+}
+
+.ptSiteHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ptLogo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-family: var(--font-editorial);
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--color-canvas);
+  background: var(--color-ink);
+}
+
+.ptNav {
+  display: flex;
+  gap: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.ptNav i {
+  font-style: normal;
+}
+
+.ptHeadline {
+  margin-top: 1.1rem;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.ptHeadline em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-terracotta-deep);
+}
+
+.ptTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.ptCover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+}
+
+.ptCoverOne {
+  background: var(--color-sage);
+}
+
+.ptCoverOne::before {
+  content: '';
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e9e4d6;
+}
+
+.ptCoverOne::after {
+  content: '';
+  position: absolute;
+  bottom: 16%;
+  left: 10%;
+  width: 38%;
+  height: 13%;
+  background: #171916;
+}
+
+.ptCoverTwo {
+  background: var(--color-terracotta);
+}
+
+.ptCoverTwo::before {
+  content: '';
+  position: absolute;
+  inset: 18% 16%;
+  border: 1px solid rgba(243, 240, 232, 0.75);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 18%,
+    rgba(243, 240, 232, 0.5) 18%,
+    rgba(243, 240, 232, 0.5) 21%
+  );
+}
+
+.ptCoverTwo::after {
+  content: '';
+  position: absolute;
+  top: 28%;
+  left: 34%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f0dfd4;
+  mix-blend-mode: screen;
+}
+
+.ptTiles p {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.ptTiles small {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1040px) {
+  .github,
+  .linkedin {
+    grid-column: span 12;
+    min-height: 0;
+  }
+
+  .githubVisual {
+    padding-bottom: 1.2rem;
+  }
+
+  .liVisual {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .liDoc {
+    flex: 1;
+    width: auto;
+  }
+
+  .liFields {
+    flex: 1;
+    width: auto;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 940px) {
+  .interview,
+  .resume {
+    grid-column: span 6;
+  }
+
+  .pdf {
+    grid-column: span 12;
+  }
+
+  .pdfVisual {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .pdfFile {
+    flex: 1.1;
+    min-width: 0;
+  }
+
+  .pdfSpecs {
+    flex: 1;
+    border-top: 0;
+    border-left: 1px solid rgba(154, 84, 55, 0.26);
+    padding-left: 2rem;
+  }
+
+  .portfolio {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: clamp(1.5rem, 2.4vw, 2.25rem) 0 0 clamp(1.5rem, 2.4vw, 2.25rem);
+  }
+
+  .portfolioCopy {
+    padding: 0 clamp(1.5rem, 2.4vw, 2.25rem) 0 0;
+  }
+
+  .ptMini {
+    flex: none;
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: var(--radius-md) 0 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .interview,
+  .resume,
+  .pdf {
+    grid-column: span 12;
+  }
+
+  .resume {
+    min-height: 430px;
+  }
+
+  .pdfVisual {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .pdfSpecs {
+    border-top: 1px solid rgba(154, 84, 55, 0.26);
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .liVisual {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .liFields {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .liDoc {
+    width: 88%;
+    align-self: flex-start;
+  }
+
+  .liFields {
+    width: 92%;
+  }
+
+  .ghRepos {
+    width: 88%;
+  }
+
+  .rsSheet {
+    width: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liDoc {
+    transform: none;
+  }
+
+  .rsSheet {
+    transform: none;
+  }
+}

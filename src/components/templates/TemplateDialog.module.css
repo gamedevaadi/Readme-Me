@@ -1,0 +1,198 @@
+.dialog {
+  /* Percentages (not vw) so classic scrollbars do not push the dialog off-centre. */
+  width: min(1040px, calc(100% - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 48px 90px -32px rgba(10, 11, 9, 0.6);
+}
+
+.dialog::backdrop {
+  background: rgba(23, 25, 22, 0.62);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  max-height: min(88dvh, 780px);
+}
+
+.close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.close:hover {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.previewPane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  overflow-y: auto;
+  background: var(--color-canvas-deep);
+  border-right: 1px solid var(--color-border);
+}
+
+.previewFrame {
+  width: min(100%, 400px);
+  border: 1px solid rgba(23, 25, 22, 0.1);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.previewCaption {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  overflow-y: auto;
+}
+
+.index {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.name {
+  margin-top: 1rem;
+  font-size: clamp(2.1rem, 1.6rem + 1.7vw, 3rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.tagline {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-terracotta-deep);
+}
+
+.desc {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
+.facts {
+  display: grid;
+  gap: 0;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts dt {
+  font-family: var(--font-body);
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+.note {
+  margin-top: 1.35rem;
+  padding: 0.9rem 1rem;
+  background: var(--color-canvas);
+  border-left: 2px solid var(--color-terracotta);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.back {
+  align-self: flex-start;
+  margin-top: 1.6rem;
+}
+
+@media (max-width: 780px) {
+  .dialog {
+    width: calc(100% - 1.5rem);
+  }
+
+  .inner {
+    display: block;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .previewPane {
+    padding: 3.75rem 1.25rem 1.5rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .previewFrame {
+    width: min(100%, 280px);
+  }
+
+  .info {
+    padding: 1.75rem 1.25rem 2rem;
+    overflow: visible;
+  }
+}

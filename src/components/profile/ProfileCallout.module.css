@@ -1,0 +1,131 @@
+.callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1.25rem, 2.6vw, 1.9rem);
+  padding: clamp(1rem, 2.2vw, 1.4rem) clamp(1.1rem, 2.4vw, 1.6rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-sage);
+  border-radius: var(--radius-xs);
+}
+
+.lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  color: var(--color-sage-deep);
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.title {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 0.98rem + 0.45vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  max-width: 70ch;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin-top: 0.3rem;
+  max-width: 70ch;
+  font-family: var(--font-body);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin-top: 0.35rem;
+  max-width: 70ch;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-terracotta);
+  text-underline-offset: 0.22em;
+  border-radius: var(--radius-xs);
+}
+
+.retry:hover {
+  color: var(--color-terracotta-deep);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.cta {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .lead {
+    flex-basis: 100%;
+  }
+
+  .actions,
+  .cta {
+    width: 100%;
+  }
+}

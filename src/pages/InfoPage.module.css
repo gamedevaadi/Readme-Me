@@ -1,0 +1,142 @@
+.page {
+  padding-block: clamp(3.5rem, 7vw, 6.75rem);
+  background-color: var(--color-canvas);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  column-gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: end;
+}
+
+.gridSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.title {
+  margin-top: 1.5rem;
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 1.35rem + 4vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.046em;
+}
+
+.title em {
+  display: inline-block;
+  padding-right: 0.04em;
+  font-size: 1.05em;
+  line-height: 0.88;
+  color: var(--color-terracotta);
+}
+
+.body {
+  margin-top: 1.5rem;
+  max-width: 56ch;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.body + .body {
+  margin-top: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.aside {
+  min-width: 0;
+  padding: 1.6rem 1.6rem 1.2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-ink);
+}
+
+.asideTitle {
+  margin-bottom: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.asideList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-soft);
+}
+
+.asideIndex {
+  font-family: var(--font-editorial);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--color-terracotta-deep);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .aside {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

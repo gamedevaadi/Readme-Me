@@ -1,0 +1,164 @@
+/* Dialogs for creating and deleting resumes. */
+
+.head {
+  padding-right: 2.75rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.title {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  padding-right: 0.04em;
+  font-size: 1.06em;
+  line-height: 0.9;
+  color: var(--color-terracotta);
+}
+
+.intro {
+  margin-top: 0.75rem;
+  max-width: 52ch;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 0.18rem;
+  color: var(--color-sage-deep);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.35rem;
+}
+
+.actions > * {
+  flex: 1 1 auto;
+  min-width: 150px;
+}
+
+/* Delete confirmation */
+.dangerHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.dangerMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  color: var(--color-danger);
+  background-color: var(--color-danger-wash);
+  border: 1px solid var(--color-danger-border);
+  border-radius: 50%;
+}
+
+.dangerBody {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.dangerBody strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.dangerAlert {
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 560px) {
+  .intro {
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .form {
+    gap: 0.8rem;
+    margin-top: 1.1rem;
+  }
+
+  .note {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  /* Labels and placeholders already explain the fields; dropping the helper
+     text keeps the whole dialog — including its buttons — on a phone screen. */
+  .form p[id$='-hint'] {
+    display: none;
+  }
+
+  .actions {
+    gap: 0.55rem;
+  }
+
+  .actions > * {
+    min-width: 0;
+    padding-inline: 0.75rem;
+  }
+}

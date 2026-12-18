@@ -1,0 +1,699 @@
+/* Conversational career interview (Chunk 4). */
+
+.page {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+/* ---------- Header ---------- */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  flex-wrap: wrap;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headCopy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.title {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.044em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  padding-right: 0.04em;
+  font-size: 1.06em;
+  line-height: 0.9;
+  color: var(--color-terracotta);
+}
+
+.headText {
+  margin-top: 0.85rem;
+  max-width: 66ch;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.headActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  flex: none;
+}
+
+/* ---------- Loading / error ---------- */
+
+.stateCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: 2.2rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.stateMark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-danger);
+  background-color: var(--color-danger-wash);
+  border-radius: 50%;
+}
+
+.stateTitle {
+  flex-basis: 100%;
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.stateText {
+  flex-basis: 100%;
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Progress ---------- */
+
+.progressPanel {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding: 1rem 1.1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.progressTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.progressLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.progressLabel svg {
+  color: var(--color-sage-deep);
+}
+
+.progressCount {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  height: 4px;
+  margin-top: 0.7rem;
+  overflow: hidden;
+  background-color: var(--color-canvas-deep);
+  border-radius: var(--radius-pill);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-sage-deep);
+  border-radius: inherit;
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.progressNote {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-text-faint);
+}
+
+/* ---------- Interview layout ---------- */
+
+.interview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.questionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.assistantMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.12rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-canvas);
+  background-color: var(--color-ink);
+  border-radius: 50%;
+}
+
+.question {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.answerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.55rem 0 0 1.95rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--color-sage);
+}
+
+.answer {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editButton {
+  flex: none;
+  padding: 0.25rem 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-xs);
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.editButton:hover:not(:disabled) {
+  color: var(--color-ink);
+  background-color: var(--color-sage-wash);
+}
+
+.editButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.skipped {
+  margin: 0.5rem 0 0 1.95rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--color-text-faint);
+}
+
+.note {
+  margin: 0.45rem 0 0 1.95rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-sage-deep);
+}
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.thinkingDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-sage);
+  border-radius: 50%;
+  animation: interview-pulse 1.1s var(--ease-in-out) infinite;
+}
+
+@keyframes interview-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Current question ---------- */
+
+.ask {
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+}
+
+.askTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.askEyebrow {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.resumeNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-sage-deep);
+}
+
+.askTitle {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+.askHint {
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.composer {
+  margin-top: 1rem;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  resize: vertical;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.textarea::placeholder {
+  color: var(--color-text-faint);
+}
+
+.textarea:focus {
+  outline: none;
+  background-color: var(--color-paper);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(117, 131, 106, 0.16);
+}
+
+.textarea:disabled {
+  opacity: 0.65;
+}
+
+.composerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.7rem;
+}
+
+.enterHint {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+}
+
+.sessionActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--color-border-strong);
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.textButton:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+
+.resetRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Pause ---------- */
+
+.pauseCard {
+  max-width: 640px;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.pauseEyebrow {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.pauseTitle {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.pauseText {
+  margin-top: 0.6rem;
+  max-width: 54ch;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.pauseActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Completion ---------- */
+
+.complete {
+  max-width: 760px;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-paper);
+}
+
+.completeMark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--color-sage-deep);
+  background-color: var(--color-sage-tint);
+  border: 1px solid #ccd5c0;
+  border-radius: 50%;
+}
+
+.completeEyebrow {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.completeTitle {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.completeTitle em {
+  padding-right: 0.04em;
+  font-size: 1.06em;
+  line-height: 0.9;
+  color: var(--color-terracotta);
+}
+
+.completeText {
+  margin-top: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.completeNote {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: var(--color-sage-deep);
+}
+
+.missing {
+  margin-top: 1.15rem;
+  padding: 1rem;
+  background-color: var(--color-sage-wash);
+  border: 1px solid #ccd5c0;
+  border-radius: var(--radius-xs);
+}
+
+.missingTitle {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-sage-deep);
+}
+
+.missingList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missingList li {
+  padding: 0.18rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  color: var(--color-sage-deep);
+  background-color: var(--color-surface);
+  border: 1px solid #ccd5c0;
+  border-radius: var(--radius-pill);
+}
+
+.missingText {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.saveLine,
+.saveLineSuccess {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.saveLineSuccess {
+  color: var(--color-sage-deep);
+}
+
+.saveError {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-danger);
+  background-color: var(--color-danger-wash);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-xs);
+}
+
+.saveError svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.saveError button {
+  margin-top: 0.5rem;
+}
+
+.completeActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .headActions {
+    width: 100%;
+  }
+
+  .enterHint {
+    display: none;
+  }
+
+  .answerRow {
+    margin-left: 0;
+  }
+
+  .note,
+  .skipped {
+    margin-left: 0;
+  }
+
+  .ask {
+    padding: 1rem;
+  }
+}

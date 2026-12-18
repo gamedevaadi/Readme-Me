@@ -1,0 +1,222 @@
+/* --------------------------------------------------------------------------
+   Form controls — shared by auth pages, resume dialogs and the edit screen.
+   -------------------------------------------------------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--color-ink-soft);
+}
+
+.optional {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+
+.input:hover {
+  border-color: var(--color-sage);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(182, 107, 75, 0.26);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  background-color: #fdf8f5;
+}
+
+.input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(154, 62, 38, 0.2);
+}
+
+.input:disabled {
+  color: var(--color-text-muted);
+  background-color: var(--color-canvas-deep);
+  cursor: not-allowed;
+}
+
+.inputWithTrailing {
+  padding-right: 5.4rem;
+}
+
+.textarea {
+  min-height: 112px;
+  padding-block: 0.72rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.select {
+  padding-right: 2.7rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Keep Chrome's autofill from painting over the paper colour. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-paper) inset;
+  box-shadow: 0 0 0 1000px var(--color-paper) inset;
+  caret-color: var(--color-ink);
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 38px;
+  padding: 0 0.6rem;
+  transform: translateY(-50%);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-xs);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.toggle:hover {
+  color: var(--color-ink);
+  background-color: var(--color-canvas-deep);
+}
+
+.hint {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-danger);
+}
+
+.error svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+}
+
+.alertIcon {
+  flex: none;
+  margin-top: 0.17rem;
+}
+
+.alertText {
+  min-width: 0;
+}
+
+.alertTitle {
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.alertError {
+  color: var(--color-danger);
+  background-color: var(--color-danger-wash);
+  border-color: var(--color-danger-border);
+}
+
+.alertSuccess {
+  color: var(--color-sage-deep);
+  background-color: var(--color-sage-tint);
+  border-color: #ccd5c0;
+}
+
+.alertSuccess .alertTitle {
+  color: var(--color-ink);
+}
+
+.alertInfo {
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}

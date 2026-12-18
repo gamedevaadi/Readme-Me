@@ -1,0 +1,522 @@
+/* Left-hand resume document editor. */
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.block,
+.sectionCard,
+.suggestions {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.block {
+  border-top: 2px solid var(--color-ink);
+}
+
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.blockTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.blockNote {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(117, 131, 106, 0.14);
+}
+
+.improveButton {
+  padding: 0.18rem 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  background-color: var(--color-sage-tint);
+  border: 1px solid #ccd5c0;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.improveButton:hover {
+  background-color: var(--color-sage-wash);
+}
+
+/* ---------- Section list ---------- */
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.sectionHidden {
+  opacity: 0.62;
+  background-color: var(--color-canvas);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.sectionIndex {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionTitleInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+}
+
+.sectionTitleInput:hover,
+.sectionTitleInput:focus {
+  background-color: var(--color-paper);
+  border-color: var(--color-border-strong);
+  outline: none;
+}
+
+.sectionTools,
+.toolButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sectionTools button,
+.toolButtons button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.sectionTools button:hover:not(:disabled),
+.toolButtons button:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.sectionTools button:disabled,
+.toolButtons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sectionTools .dangerButton,
+.toolButtons .dangerButton {
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+}
+
+.visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.visibility input {
+  accent-color: var(--color-sage-deep);
+}
+
+/* ---------- Entries ---------- */
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.entryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-sage);
+}
+
+.entryTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+
+.entryLabel {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.bulletBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.bulletHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.bulletRow .textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.bulletTools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bulletTools button {
+  padding: 0.15rem 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.bulletTools button:hover {
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.muted {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-faint);
+}
+
+.addEntry {
+  align-self: flex-start;
+}
+
+/* ---------- Tags ---------- */
+
+.tagEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tagList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.2rem 0.18rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-ink-soft);
+  background-color: var(--color-sage-tint);
+  border: 1px solid #ccd5c0;
+  border-radius: var(--radius-pill);
+}
+
+.tagList button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.tagList button:hover {
+  color: var(--color-danger);
+  background-color: var(--color-danger-wash);
+}
+
+.tagEntry {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---------- Suggestions ---------- */
+
+.suggestions {
+  background-color: var(--color-sage-tint);
+  border-color: #ccd5c0;
+}
+
+.suggestionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.suggestionTitle {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.suggestionNote {
+  margin-top: 0.25rem;
+  max-width: 62ch;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.suggestionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow: auto;
+  list-style: none;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  background-color: var(--color-paper);
+  border: 1px solid #ccd5c0;
+}
+
+.suggestionCopy {
+  min-width: 0;
+}
+
+.suggestionLabel {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.suggestionBefore {
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-faint);
+  text-decoration: line-through;
+  text-decoration-color: rgba(138, 136, 126, 0.5);
+  overflow-wrap: anywhere;
+}
+
+.suggestionAfter {
+  margin-top: 0.15rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Add section ---------- */
+
+.addSection {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+}
+
+.addSection .field {
+  flex: 1 1 220px;
+}
+
+@media (max-width: 620px) {
+  .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fieldFull {
+    grid-column: auto;
+  }
+
+  .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sectionTools {
+    width: 100%;
+  }
+}

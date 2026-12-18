@@ -1,0 +1,604 @@
+/* A4 resume preview. The five templates share structure and differ in type,
+   spacing and hierarchy. Sizes are document-like because the paper is scaled
+   down inside the editor. */
+
+.paper {
+  --paper-ink: #171916;
+  --paper-muted: #55564f;
+  --paper-line: #d8d5ca;
+  --paper-accent: #56634d;
+  --paper-pad: 34px 38px;
+  width: 100%;
+  min-height: 520px;
+  padding: var(--paper-pad);
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--paper-ink);
+  background-color: #fffefb;
+  box-shadow:
+    0 1px 1px rgba(23, 25, 22, 0.05),
+    0 18px 42px -24px rgba(23, 25, 22, 0.35);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.nameBlock {
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.placeholder {
+  color: #aaa79b;
+  font-weight: 500;
+}
+
+.headline {
+  margin-top: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--paper-muted);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 8.8px;
+  line-height: 1.45;
+  list-style: none;
+  color: var(--paper-muted);
+}
+
+.contact li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact li + li::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--paper-line);
+}
+
+.contact a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.contact a:hover {
+  border-bottom-color: currentColor;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.section {
+  break-inside: avoid;
+}
+
+.sectionTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-accent);
+}
+
+.sectionText {
+  margin: 0;
+  max-width: 74ch;
+  color: var(--paper-ink);
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  break-inside: avoid;
+}
+
+.entryHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.entryTitleBlock {
+  min-width: 0;
+}
+
+.entryTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 10.8px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.entrySubtitle {
+  margin: 1px 0 0;
+  font-size: 9.6px;
+  font-style: italic;
+  color: var(--paper-muted);
+}
+
+.entryMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  font-size: 8.6px;
+  line-height: 1.4;
+  color: var(--paper-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.entrySummary {
+  margin: 3px 0 0;
+  color: var(--paper-ink);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 0 0;
+  padding-left: 13px;
+}
+
+.bullets li {
+  padding-left: 1px;
+}
+
+.bullets li::marker {
+  color: var(--paper-accent);
+}
+
+.entryLink {
+  margin: 2px 0 0;
+  font-size: 8.8px;
+}
+
+.entryLink a {
+  color: var(--paper-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 1px 5px;
+  font-size: 8.8px;
+  line-height: 1.4;
+  color: var(--paper-ink);
+  background-color: #f1efe7;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- Ledger
+   ATS-friendly traditional: serif, single column, quiet rules. */
+
+.ledger {
+  --paper-pad: 38px 42px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.ledger .header {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+.ledger .name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ledger .headline {
+  font-style: italic;
+}
+
+.ledger .contact {
+  gap: 3px 12px;
+  font-size: 9px;
+}
+
+.ledger .sectionTitle {
+  padding-bottom: 2px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--paper-ink);
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.ledger .entryTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+}
+
+.ledger .entrySubtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* ---------------------------------------------------------------- Column
+   Technical/developer: sans-serif with a structured sidebar. */
+
+.column {
+  --paper-pad: 0;
+  --paper-accent: #3f5d4b;
+  font-family: var(--font-body);
+}
+
+.column .header {
+  padding: 30px 34px 16px;
+  border-bottom: 0;
+}
+
+.column .name {
+  font-size: 29px;
+  letter-spacing: -0.045em;
+}
+
+.column .contact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 8.8px;
+}
+
+.column .contact li + li::before {
+  display: none;
+}
+
+.column .columnLayout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.6fr;
+  gap: 0;
+  align-items: stretch;
+  min-height: 430px;
+}
+
+.column .sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 18px 28px 34px;
+  background-color: #eef0e8;
+  border-top: 1px solid var(--paper-line);
+}
+
+.column .mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 34px 30px 24px;
+}
+
+.column .sectionTitle {
+  font-size: 8.8px;
+  letter-spacing: 0.16em;
+}
+
+.column .entryHead {
+  flex-direction: column;
+  gap: 1px;
+}
+
+.column .entryMeta {
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 7px;
+  text-align: left;
+}
+
+.column .entryMeta span + span::before {
+  content: '·';
+  margin-right: 7px;
+}
+
+.column .tags li {
+  background-color: #fffefb;
+}
+
+/* ---------------------------------------------------------------- Editorial
+   Contemporary professional: oversized serif name, asymmetric header. */
+
+.editorial {
+  --paper-pad: 36px 42px;
+  --paper-accent: #b66b4b;
+  font-family: var(--font-body);
+}
+
+.editorial .header {
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--paper-ink);
+}
+
+.editorial .name {
+  font-family: var(--font-editorial);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.editorial .headline {
+  margin-top: 7px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-accent);
+}
+
+.editorial .contact {
+  max-width: 230px;
+  justify-content: flex-end;
+  font-size: 8.5px;
+  text-align: right;
+}
+
+.editorial .body {
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.editorial .sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--paper-ink);
+}
+
+.editorial .sectionTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--paper-line);
+}
+
+.editorial .entryTitle {
+  font-size: 11.2px;
+}
+
+.editorial .entrySubtitle {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--paper-accent);
+}
+
+/* ---------------------------------------------------------------- Grid
+   Modern minimal: all-sans, strict alignment, lots of air. */
+
+.grid {
+  --paper-pad: 40px 42px;
+  --paper-accent: #171916;
+  font-family: var(--font-display);
+}
+
+.grid .header {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.grid .name {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.grid .headline {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--paper-muted);
+}
+
+.grid .contact {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.grid .body {
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.grid .section {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.grid .sectionTitle {
+  margin: 0;
+  font-size: 8.4px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--paper-muted);
+}
+
+.grid .sectionText,
+.grid .tags,
+.grid .entries {
+  grid-column: 2;
+}
+
+.grid .entries {
+  gap: 11px;
+}
+
+.grid .entryTitle {
+  font-size: 10.6px;
+  font-weight: 700;
+}
+
+.grid .entrySubtitle {
+  font-style: normal;
+}
+
+.grid .tags li {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- Monograph
+   Academic: centred serif header, wide margins, restrained small caps. */
+
+.monograph {
+  --paper-pad: 46px 54px;
+  --paper-accent: #4d4a42;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.monograph .header {
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--paper-ink);
+}
+
+.monograph .name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.monograph .headline {
+  font-style: italic;
+}
+
+.monograph .contact {
+  justify-content: center;
+  font-size: 8.6px;
+}
+
+.monograph .body {
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.monograph .sectionTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: var(--paper-ink);
+}
+
+.monograph .entryTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.monograph .entrySubtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.monograph .entryMeta {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.monograph .tags li {
+  background-color: transparent;
+}
+
+@media (max-width: 560px) {
+  .paper {
+    --paper-pad: 24px 22px;
+  }
+
+  .column {
+    --paper-pad: 0;
+  }
+
+  .grid .section {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .grid .sectionText,
+  .grid .tags,
+  .grid .entries {
+    grid-column: 1;
+  }
+
+  .column .columnLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .column .sidebar {
+    padding: 18px 22px;
+    border-top: 1px solid var(--paper-line);
+  }
+
+  .column .mainColumn {
+    padding: 18px 22px 26px;
+  }
+
+  .column .header {
+    padding: 24px 22px 14px;
+  }
+}

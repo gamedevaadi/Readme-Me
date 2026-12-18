@@ -1,0 +1,7 @@
+# Supabase Edge Function configuration (Chunk 7).
+#
+# Razorpay calls the webhook directly, so it must not require a Supabase JWT.
+# Every other billing function keeps the default JWT verification.
+
+[functions.razorpay-webhook]
+verify_jwt = false

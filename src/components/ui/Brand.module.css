@@ -1,0 +1,39 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  flex: none;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.tag {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--color-border-strong);
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.light .name {
+  color: var(--color-on-dark);
+}
+
+.light .tag {
+  color: var(--color-on-dark-muted);
+  border-left-color: var(--color-dark-border);
+}

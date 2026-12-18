@@ -1,0 +1,1049 @@
+/* --------------------------------------------------------------------------
+   Miniature resumes rendered at real A4 proportions. Every size is expressed
+   in container query units (cqw), so the same markup reads as a convincing
+   thumbnail, a hero prop and a large dialog preview without any transforms.
+   -------------------------------------------------------------------------- */
+
+.page {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  text-align: left;
+  font-kerning: normal;
+}
+
+.page p,
+.page h3,
+.page ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page ul {
+  list-style: none;
+}
+
+.page strong {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   01 — The Ledger · classic serif, single column
+   ========================================================================== */
+
+.ledger {
+  padding: 7.4% 8% 4.6%;
+  background: #fcfaf3;
+}
+
+.ledgerHeader {
+  position: relative;
+  padding-bottom: 3.2cqw;
+  text-align: center;
+  border-bottom: 0.32cqw solid var(--color-ink);
+}
+
+.ledgerHeader::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1.1cqw;
+  left: 0;
+  height: 0.13cqw;
+  background: var(--color-ink);
+}
+
+.ledgerName {
+  font-family: var(--font-editorial);
+  font-size: 9.1cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.ledgerRole {
+  margin-top: 1.5cqw !important;
+  font-family: var(--font-body);
+  font-size: 2.3cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.ledgerContact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2cqw 1.6cqw;
+  margin-top: 1.6cqw !important;
+  font-size: 2.25cqw;
+  line-height: 1.4;
+  color: #4f4e47;
+}
+
+.ledgerContact span + span::before {
+  content: '·';
+  margin-right: 1.6cqw;
+  color: var(--color-sage);
+}
+
+.ledgerBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.8cqw;
+  padding-top: 4.4cqw;
+}
+
+.ledgerHeading {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin-bottom: 1.55cqw !important;
+  font-family: var(--font-editorial);
+  font-size: 3.25cqw;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+}
+
+.ledgerHeading::after {
+  content: '';
+  flex: 1;
+  height: 0.14cqw;
+  background: #cfcabb;
+}
+
+.ledgerText {
+  font-size: 2.6cqw;
+  line-height: 1.56;
+  color: #2f312b;
+}
+
+.ledgerJob + .ledgerJob {
+  margin-top: 2.8cqw;
+}
+
+.ledgerJobHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.ledgerJobTitle {
+  font-size: 2.72cqw;
+  line-height: 1.35;
+}
+
+.ledgerJobTitle strong + span::before {
+  content: '·';
+  margin: 0 0.7cqw;
+  color: var(--color-terracotta);
+}
+
+.ledgerJobTitle span {
+  color: #4f4e47;
+}
+
+.ledgerJobMeta {
+  flex: none;
+  font-size: 2.3cqw;
+  line-height: 1.4;
+  color: #5c5b54;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledgerBullets {
+  display: grid;
+  gap: 0.65cqw;
+  margin-top: 1.1cqw !important;
+  padding-left: 3cqw !important;
+}
+
+.ledgerBullets li {
+  position: relative;
+  font-size: 2.55cqw;
+  line-height: 1.5;
+  color: #33352f;
+}
+
+.ledgerBullets li::before {
+  content: '';
+  position: absolute;
+  top: 1.25cqw;
+  left: -2.9cqw;
+  width: 0.85cqw;
+  height: 0.85cqw;
+  border-radius: 50%;
+  background: var(--color-sage);
+}
+
+.ledgerProjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.2cqw;
+}
+
+.ledgerProjectHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25cqw 1.1cqw;
+  font-size: 2.62cqw;
+  line-height: 1.35;
+}
+
+.ledgerProjectHead span {
+  font-size: 2.1cqw;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--color-terracotta-deep);
+}
+
+.ledgerSmall {
+  margin-top: 0.45cqw;
+  font-size: 2.36cqw;
+  line-height: 1.5;
+  color: #3a3c35;
+}
+
+.ledgerLower {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3.5cqw;
+}
+
+.ledgerLower .ledgerSmall {
+  margin-top: 0;
+}
+
+.ledgerFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 2.2cqw;
+  padding-top: 1.8cqw;
+  border-top: 0.14cqw solid #cfcabb;
+  font-size: 1.95cqw;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d5c55;
+}
+
+/* ==========================================================================
+   02 — The Column · deep dark sidebar, structured main column
+   ========================================================================== */
+
+.column {
+  flex-direction: row;
+  background: #fbf9f3;
+}
+
+.columnAside {
+  display: flex;
+  flex-direction: column;
+  gap: 4.4cqw;
+  width: 37%;
+  padding: 7cqw 4.4cqw 5cqw;
+  color: #d8d6cc;
+  background: #1b1e19;
+}
+
+.columnMonogram {
+  display: grid;
+  place-items: center;
+  width: 10.4cqw;
+  height: 10.4cqw;
+  margin-bottom: 2.8cqw !important;
+  border: 0.2cqw solid rgba(243, 240, 232, 0.36);
+  font-family: var(--font-editorial);
+  font-size: 4.3cqw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-on-dark-terracotta);
+}
+
+.columnName {
+  font-family: var(--font-display);
+  font-size: 5cqw;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #faf8f2;
+}
+
+.columnRole {
+  margin-top: 1.3cqw !important;
+  font-size: 1.78cqw;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-sage);
+}
+
+.columnGroup h3 {
+  padding-bottom: 1.1cqw;
+  margin-bottom: 1.4cqw !important;
+  border-bottom: 0.13cqw solid rgba(243, 240, 232, 0.2);
+  font-family: var(--font-body);
+  font-size: 1.58cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-terracotta);
+}
+
+.columnGroup p {
+  font-size: 1.76cqw;
+  line-height: 1.62;
+  color: #cfcdc2;
+  overflow-wrap: anywhere;
+}
+
+.columnGroup .columnStrong {
+  font-weight: 600;
+  color: #f4f1e8;
+}
+
+.columnSkills {
+  display: grid;
+  gap: 0.95cqw;
+}
+
+.columnSkills li {
+  position: relative;
+  padding-left: 2.1cqw;
+  font-size: 1.76cqw;
+  line-height: 1.4;
+  color: #cfcdc2;
+}
+
+.columnSkills li::before {
+  content: '';
+  position: absolute;
+  top: 0.95cqw;
+  left: 0;
+  width: 0.9cqw;
+  height: 0.13cqw;
+  background: var(--color-on-dark-sage);
+}
+
+.columnMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4cqw;
+  min-width: 0;
+  padding: 7.4cqw 3.5cqw 5cqw;
+}
+
+.columnHeading {
+  padding-bottom: 1.05cqw;
+  margin-bottom: 1.8cqw !important;
+  border-bottom: 0.13cqw solid #d6d1c3;
+  font-family: var(--font-display);
+  font-size: 2.1cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.columnText {
+  font-size: 1.85cqw;
+  line-height: 1.56;
+  color: #2f312b;
+}
+
+.columnJob + .columnJob,
+.columnProject + .columnProject {
+  margin-top: 2.1cqw;
+}
+
+.columnJobPeriod {
+  margin-bottom: 0.45cqw !important;
+  font-size: 1.55cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64635b;
+}
+
+.columnJobRole {
+  font-family: var(--font-display);
+  font-size: 2.02cqw;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.columnJobCompany {
+  margin-top: 0.2cqw !important;
+  font-size: 1.7cqw;
+  line-height: 1.45;
+  color: #5c5b54;
+}
+
+.columnBullets {
+  display: grid;
+  gap: 0.5cqw;
+  margin-top: 0.9cqw !important;
+  padding-left: 1.9cqw !important;
+}
+
+.columnBullets li {
+  position: relative;
+  font-size: 1.78cqw;
+  line-height: 1.5;
+  color: #35372f;
+}
+
+.columnBullets li::before {
+  content: '';
+  position: absolute;
+  top: 0.95cqw;
+  left: -1.8cqw;
+  width: 0.55cqw;
+  height: 0.55cqw;
+  background: var(--color-sage);
+}
+
+.columnProjectText {
+  margin-top: 0.35cqw !important;
+  font-size: 1.76cqw;
+  line-height: 1.5;
+  color: #3a3c35;
+}
+
+/* ==========================================================================
+   03 — The Editorial · oversized serif, asymmetric columns
+   ========================================================================== */
+
+.editorial {
+  padding: 6.2% 7% 5% 9%;
+  background: #f8f4eb;
+}
+
+.editorial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2.3cqw;
+  background: var(--color-terracotta);
+}
+
+.edKicker {
+  font-size: 1.6cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #5b5a53;
+}
+
+.edName {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.1cqw !important;
+  font-family: var(--font-editorial);
+  font-size: 13.4cqw;
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.edNameLast {
+  margin-left: 11cqw;
+  font-style: italic;
+  color: var(--color-sage-deep);
+}
+
+.edMetaRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 2.9cqw;
+  padding: 1.35cqw 0 1.5cqw;
+  border-top: 0.2cqw solid var(--color-ink);
+  border-bottom: 0.13cqw solid #c9c4b5;
+}
+
+.edRole {
+  font-family: var(--font-display);
+  font-size: 1.92cqw;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.edContact {
+  font-size: 1.68cqw;
+  line-height: 1.4;
+  color: #4f4e47;
+}
+
+.edBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  column-gap: 4cqw;
+  padding-top: 3.1cqw;
+}
+
+.edAside {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5cqw;
+  padding-right: 3cqw;
+  border-right: 0.13cqw solid #cfcabb;
+}
+
+.edAside h3,
+.edMain > h3 {
+  margin-bottom: 1.05cqw !important;
+  font-family: var(--font-body);
+  font-size: 1.55cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.edAside p {
+  font-size: 1.72cqw;
+  line-height: 1.54;
+  color: #3c3e37;
+}
+
+.edMain {
+  min-width: 0;
+}
+
+.edMain .edProjectsTitle {
+  margin-top: 2.5cqw;
+}
+
+.edJob + .edJob {
+  margin-top: 2.3cqw;
+}
+
+.edJobRole {
+  font-family: var(--font-display);
+  font-size: 2.28cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.edJobMeta {
+  margin-top: 0.35cqw !important;
+  margin-bottom: 1cqw !important;
+  padding-bottom: 0.95cqw;
+  border-bottom: 0.12cqw solid #d5d0c2;
+  font-size: 1.68cqw;
+  line-height: 1.4;
+  color: #5b5a53;
+}
+
+.edBullets {
+  display: grid;
+  gap: 0.55cqw;
+  padding-left: 2.2cqw !important;
+}
+
+.edBullets li {
+  position: relative;
+  font-size: 1.78cqw;
+  line-height: 1.5;
+  color: #31332d;
+}
+
+.edBullets li::before {
+  content: '—';
+  position: absolute;
+  left: -2.2cqw;
+  color: var(--color-terracotta);
+}
+
+.edProjects {
+  display: grid;
+  gap: 1.5cqw;
+}
+
+.edProject {
+  font-size: 1.72cqw;
+  line-height: 1.5;
+  color: #3c3e37;
+}
+
+.edProject strong {
+  font-size: 1.82cqw;
+  color: var(--color-ink);
+}
+
+.edProject span {
+  margin-left: 0.9cqw;
+  font-size: 1.52cqw;
+  letter-spacing: 0.03em;
+  color: #66655d;
+}
+
+.edProject strong,
+.edProject span {
+  display: inline;
+}
+
+.edProject span::after {
+  content: ' — ';
+}
+
+.edPull {
+  margin-top: 2.5cqw;
+  padding: 1.8cqw 2.3cqw;
+  border-left: 0.35cqw solid var(--color-sage);
+  background: #eeeade;
+}
+
+.edPull p {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 2.45cqw;
+  line-height: 1.28;
+  color: #2c2e29;
+}
+
+/* ==========================================================================
+   04 — The Grid · all-sans, ruled, modular
+   ========================================================================== */
+
+.grid {
+  padding-bottom: 4.6%;
+  background: #fbfaf5;
+}
+
+.grid::before {
+  content: '';
+  display: block;
+  flex: none;
+  height: 1.5cqw;
+  background: linear-gradient(
+    90deg,
+    var(--color-ink) 0%,
+    var(--color-ink) 68%,
+    var(--color-terracotta) 68%,
+    var(--color-terracotta) 84%,
+    var(--color-sage) 84%,
+    var(--color-sage) 100%
+  );
+}
+
+.grHeader {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4cqw;
+  padding: 5.2cqw 6.2cqw 4.4cqw;
+}
+
+.grKicker {
+  font-size: 1.56cqw;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.grName {
+  margin-top: 1.1cqw !important;
+  font-family: var(--font-display);
+  font-size: 5.6cqw;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.grRole {
+  display: inline-block;
+  margin-top: 1.5cqw !important;
+  padding: 0.8cqw 1.3cqw;
+  font-family: var(--font-display);
+  font-size: 1.76cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+  background: var(--color-sage-wash);
+}
+
+.grContact {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.85cqw;
+  padding-bottom: 0.35cqw;
+}
+
+.grContact p {
+  display: grid;
+  grid-template-columns: 7cqw 1fr;
+  align-items: baseline;
+  gap: 1.1cqw;
+  font-size: 1.7cqw;
+  line-height: 1.4;
+  color: #33352f;
+  overflow-wrap: anywhere;
+}
+
+.grContact span {
+  font-size: 1.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #66655d;
+}
+
+.grRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 6.2cqw;
+}
+
+.grRow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 19% 1fr;
+  align-items: start;
+  column-gap: 3.2cqw;
+  padding: 2cqw 0;
+  border-top: 0.13cqw solid #c7c3b5;
+}
+
+.grRow:last-child {
+  border-bottom: 0.13cqw solid #c7c3b5;
+}
+
+.grRow h3 {
+  padding-top: 0.15cqw;
+  font-family: var(--font-body);
+  font-size: 1.48cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #4f5d47;
+}
+
+.grRow > p,
+.grRow > div {
+  font-size: 1.78cqw;
+  line-height: 1.55;
+  color: #2f312b;
+}
+
+.grStack {
+  display: grid;
+  gap: 1.7cqw;
+}
+
+.grJobHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.grJobRole {
+  font-family: var(--font-display);
+  font-size: 1.96cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.grJobPeriod {
+  flex: none;
+  font-size: 1.56cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #616058;
+}
+
+.grJobCompany {
+  margin-top: 0.15cqw !important;
+  font-size: 1.68cqw;
+  color: #64635b;
+}
+
+.grBullets {
+  display: grid;
+  gap: 0.4cqw;
+  margin-top: 0.7cqw !important;
+}
+
+.grBullets li {
+  position: relative;
+  padding-left: 1.9cqw;
+  font-size: 1.74cqw;
+  line-height: 1.5;
+  color: #35372f;
+}
+
+.grBullets li::before {
+  content: '';
+  position: absolute;
+  top: 0.92cqw;
+  left: 0.1cqw;
+  width: 0.7cqw;
+  height: 0.13cqw;
+  background: var(--color-terracotta);
+}
+
+.grProjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6cqw;
+}
+
+.grProjectName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2cqw 0.9cqw;
+  font-family: var(--font-display);
+  font-size: 1.86cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.grProjectName span {
+  font-family: var(--font-body);
+  font-size: 1.48cqw;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #66655d;
+}
+
+.grProjectText {
+  margin-top: 0.4cqw !important;
+  font-size: 1.7cqw;
+  line-height: 1.5;
+  color: #3a3c35;
+}
+
+.grSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7cqw;
+}
+
+.grSkills li {
+  padding: 0.5cqw 1.05cqw;
+  border: 0.12cqw solid #bdb9aa;
+  font-size: 1.58cqw;
+  line-height: 1.35;
+  color: #2f312b;
+  background: #f6f4ee;
+}
+
+.grEdu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3cqw 1.2cqw;
+}
+
+.grEdu span {
+  font-size: 1.68cqw;
+  color: #5e5d56;
+}
+
+/* ==========================================================================
+   05 — The Monograph · minimal, centred, generous margins
+   ========================================================================== */
+
+.monograph {
+  padding: 8% 9% 5.2%;
+  background: #f8f6f0;
+}
+
+.monoInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.monoHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.monoKicker {
+  font-size: 1.52cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-deep);
+}
+
+.monoName {
+  margin-top: 1.8cqw !important;
+  font-family: var(--font-editorial);
+  font-size: 6.5cqw;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+}
+
+.monoContact {
+  margin-top: 1.6cqw !important;
+  font-size: 1.6cqw;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #55544d;
+}
+
+.monoContact span {
+  margin: 0 0.45cqw;
+  color: #a09d92;
+}
+
+.monoMark {
+  display: block;
+  width: 4.2cqw;
+  height: 0.2cqw;
+  margin-top: 2.4cqw;
+  background: var(--color-terracotta);
+}
+
+.monoLabel {
+  margin-bottom: 1.5cqw !important;
+  font-family: var(--font-body);
+  font-size: 1.42cqw;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #67665e;
+}
+
+.monoText {
+  padding: 0 2.5cqw;
+  font-size: 1.84cqw;
+  line-height: 1.62;
+  text-align: center;
+  color: #2f312b;
+}
+
+.monoJob + .monoJob {
+  margin-top: 2cqw;
+}
+
+.monoJobHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.monoJobRole {
+  font-family: var(--font-display);
+  font-size: 1.94cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.monoJobMeta {
+  flex: none;
+  font-size: 1.55cqw;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #66655d;
+}
+
+.monoJobCompany {
+  margin-top: 0.2cqw !important;
+  font-size: 1.66cqw;
+  line-height: 1.4;
+  color: #62615a;
+}
+
+.monoJobText {
+  margin-top: 0.65cqw !important;
+  font-size: 1.76cqw;
+  line-height: 1.58;
+  color: #363831;
+}
+
+.monoProject {
+  font-size: 1.74cqw;
+  line-height: 1.55;
+  color: #363831;
+}
+
+.monoProject + .monoProject {
+  margin-top: 0.5cqw !important;
+}
+
+.monoProject strong {
+  color: var(--color-ink);
+}
+
+.monoFooter {
+  display: grid;
+  gap: 0.55cqw;
+  padding-top: 2cqw;
+  border-top: 0.12cqw solid #cdc8ba;
+}
+
+.monoFooter p {
+  font-size: 1.58cqw;
+  line-height: 1.5;
+  color: #4b4c45;
+}
+
+.monoFooter span {
+  display: inline-block;
+  min-width: 9.6cqw;
+  margin-right: 0.8cqw;
+  font-size: 1.34cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5a6850;
+}
