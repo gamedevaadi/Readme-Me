@@ -19,7 +19,6 @@ export function PublicPortfolioPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setError(null);
     getPublicPortfolioBySlug(slug)
       .then((portfolio) => {
         if (cancelled) return;
@@ -75,6 +74,7 @@ export function PublicPortfolioPage() {
           type="button"
           className="btn btn--secondary"
           onClick={() => {
+            setError(null);
             setStatus('loading');
             setReloadKey((key) => key + 1);
           }}

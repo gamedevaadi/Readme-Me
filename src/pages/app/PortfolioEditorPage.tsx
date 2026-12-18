@@ -98,7 +98,6 @@ export function PortfolioEditorPage() {
   useEffect(() => {
     if (!userId || !portfolioId) return;
     let cancelled = false;
-    setLoadError(null);
 
     Promise.all([
       getPortfolio(userId, portfolioId),
@@ -359,6 +358,7 @@ export function PortfolioEditorPage() {
               type="button"
               className="btn btn--secondary"
               onClick={() => {
+                setLoadError(null);
                 setStatus('loading');
                 setReloadKey((key) => key + 1);
               }}

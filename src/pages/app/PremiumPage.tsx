@@ -52,7 +52,6 @@ export function PremiumPage() {
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
-    setLoadError(null);
 
     Promise.all([getPortfolioEntitlement(userId), listPaymentOrders(userId)])
       .then(([entitlementRow, orderRows]) => {
@@ -208,6 +207,7 @@ export function PremiumPage() {
                     type="button"
                     className={styles.textButton}
                     onClick={() => {
+                      setLoadError(null);
                       setStatus('loading');
                       setReloadKey((key) => key + 1);
                     }}

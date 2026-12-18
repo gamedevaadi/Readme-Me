@@ -39,7 +39,6 @@ export function PortfolioStudioPage() {
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
-    setLoadError(null);
 
     Promise.all([
       listPortfolios(userId),
@@ -176,6 +175,7 @@ export function PortfolioStudioPage() {
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {
+                  setLoadError(null);
                   setStatus('loading');
                   setReloadKey((key) => key + 1);
                 }}
