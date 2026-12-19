@@ -1,19 +1,19 @@
-/* A4 resume preview. The five templates share structure and differ in type,
-   spacing and hierarchy. Sizes are document-like because the paper is scaled
-   down inside the editor. */
+/* A4 resume preview.
+   The typographic scale comes from src/lib/resumeLayout.ts as CSS variables so
+   the browser preview and the PDF writer stay on the same system. Templates
+   change structure and personality, not random font sizes. */
 
 .paper {
   --paper-ink: #171916;
   --paper-muted: #55564f;
   --paper-line: #d8d5ca;
-  --paper-accent: #56634d;
-  --paper-pad: 34px 38px;
+  --paper-accent: var(--doc-accent, #56634d);
   width: 100%;
   min-height: 520px;
-  padding: var(--paper-pad);
-  font-family: var(--font-body);
-  font-size: 10px;
-  line-height: 1.5;
+  padding: var(--doc-margin) calc(var(--doc-margin) * 0.92);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--doc-body-size);
+  line-height: var(--doc-line-height);
   color: var(--paper-ink);
   background-color: #fffefb;
   box-shadow:
@@ -21,27 +21,31 @@
     0 18px 42px -24px rgba(23, 25, 22, 0.35);
 }
 
+/* ---------- Header ---------- */
+
 .header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
+  gap: var(--doc-header-gap);
   flex-wrap: wrap;
-  padding-bottom: 14px;
+  min-width: 0;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--paper-line);
 }
 
 .nameBlock {
   min-width: 0;
+  flex: 1 1 240px;
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: 28px;
+  font-family: inherit;
+  font-size: var(--doc-name-size);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  overflow-wrap: anywhere;
+  line-height: 1.02;
+  letter-spacing: var(--doc-name-tracking);
+  overflow-wrap: break-word;
 }
 
 .placeholder {
@@ -50,32 +54,44 @@
 }
 
 .headline {
-  margin-top: 5px;
-  font-size: 10.5px;
-  letter-spacing: 0.02em;
+  margin-top: 4px;
+  font-size: var(--doc-headline-size);
+  line-height: 1.4;
+  letter-spacing: 0.015em;
   color: var(--paper-muted);
+  overflow-wrap: anywhere;
 }
 
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 10px;
+  gap: 2px var(--doc-contact-gap);
   margin: 0;
   padding: 0;
-  font-size: 8.8px;
+  min-width: 0;
+  font-size: var(--doc-contact-size);
   line-height: 1.45;
   list-style: none;
   color: var(--paper-muted);
 }
 
-.contact li {
+.contactItem {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.contactLong {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .contact li + li::before {
   content: '·';
-  margin-right: 10px;
+  flex: none;
+  margin-right: var(--doc-contact-gap);
   color: var(--paper-line);
 }
 
@@ -89,43 +105,50 @@
   border-bottom-color: currentColor;
 }
 
+/* ---------- Shared section system ---------- */
+
 .body {
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  margin-top: 16px;
+  gap: var(--doc-section-gap);
+  margin-top: calc(var(--doc-section-gap) * 1.2);
 }
 
 .section {
+  min-width: 0;
   break-inside: avoid;
 }
 
 .sectionTitle {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 9.5px;
+  margin: 0 0 var(--doc-heading-gap);
+  font-family: inherit;
+  font-size: var(--doc-heading-size);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: var(--doc-heading-line-height);
+  letter-spacing: var(--doc-heading-tracking);
   text-transform: uppercase;
   color: var(--paper-accent);
 }
 
 .sectionText {
   margin: 0;
-  max-width: 74ch;
+  max-width: 76ch;
   color: var(--paper-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .entries {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--doc-entry-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .entry {
+  min-width: 0;
   break-inside: avoid;
 }
 
@@ -133,44 +156,56 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
+  flex-wrap: wrap;
 }
 
 .entryTitleBlock {
   min-width: 0;
+  flex: 1 1 220px;
 }
 
 .entryTitle {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 10.8px;
+  font-family: inherit;
+  font-size: var(--doc-entry-title-size);
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
 }
 
 .entrySubtitle {
   margin: 1px 0 0;
-  font-size: 9.6px;
+  font-size: var(--doc-subtitle-size);
   font-style: italic;
+  line-height: 1.4;
   color: var(--paper-muted);
+  overflow-wrap: anywhere;
 }
 
 .entryMeta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  flex: none;
-  font-size: 8.6px;
+  flex: 0 1 auto;
+  margin-left: auto;
+  font-size: var(--doc-meta-size);
   line-height: 1.4;
   color: var(--paper-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
+.entryMeta span {
+  white-space: nowrap;
+}
+
 .entrySummary {
   margin: 3px 0 0;
   color: var(--paper-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .bullets {
@@ -178,11 +213,12 @@
   flex-direction: column;
   gap: 2px;
   margin: 3px 0 0;
-  padding-left: 13px;
+  padding-left: var(--doc-bullet-indent);
 }
 
 .bullets li {
   padding-left: 1px;
+  overflow-wrap: anywhere;
 }
 
 .bullets li::marker {
@@ -191,7 +227,9 @@
 
 .entryLink {
   margin: 2px 0 0;
-  font-size: 8.8px;
+  font-size: var(--doc-meta-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .entryLink a {
@@ -211,7 +249,7 @@
 
 .tags li {
   padding: 1px 5px;
-  font-size: 8.8px;
+  font-size: var(--doc-contact-size);
   line-height: 1.4;
   color: var(--paper-ink);
   background-color: #f1efe7;
@@ -220,25 +258,22 @@
 }
 
 /* ---------------------------------------------------------------- Ledger
-   ATS-friendly traditional: serif, single column, quiet rules. */
+   ATS-friendly traditional: serif, single column, standard headings. */
 
 .ledger {
-  --paper-pad: 38px 42px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 .ledger .header {
   align-items: flex-start;
   flex-direction: column;
-  gap: 8px;
-  border-bottom: 2px solid var(--paper-ink);
+  gap: var(--doc-header-gap);
+  border-bottom: 1.5px solid var(--paper-ink);
 }
 
 .ledger .name {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 27px;
+  font-family: 'Times New Roman', Times, serif;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .ledger .headline {
@@ -246,135 +281,79 @@
 }
 
 .ledger .contact {
-  gap: 3px 12px;
-  font-size: 9px;
+  width: 100%;
 }
 
 .ledger .sectionTitle {
   padding-bottom: 2px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: 'Times New Roman', Times, serif;
   color: var(--paper-ink);
   border-bottom: 1px solid var(--paper-line);
 }
 
-.ledger .entryTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 11px;
+.ledger .entryTitle,
+.ledger .entrySubtitle {
+  font-family: 'Times New Roman', Times, serif;
 }
 
-.ledger .entrySubtitle {
-  font-family: Georgia, 'Times New Roman', serif;
+.ledger .tags {
+  gap: 2px 5px;
+}
+
+.ledger .tags li {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.ledger .tags li + li::before {
+  content: ', ';
 }
 
 /* ---------------------------------------------------------------- Column
    Technical/developer: sans-serif with a structured sidebar. */
 
 .column {
-  --paper-pad: 0;
-  --paper-accent: #3f5d4b;
-  font-family: var(--font-body);
+  font-family: Helvetica, Arial, sans-serif;
 }
 
 .column .header {
-  padding: 30px 34px 16px;
+  padding-bottom: 10px;
   border-bottom: 0;
 }
 
-.column .name {
-  font-size: 29px;
-  letter-spacing: -0.045em;
-}
-
 .column .contact {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  font-size: 8.8px;
-}
-
-.column .contact li + li::before {
-  display: none;
-}
-
-.column .columnLayout {
-  display: grid;
-  grid-template-columns: 0.72fr 1.6fr;
-  gap: 0;
-  align-items: stretch;
-  min-height: 430px;
-}
-
-.column .sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding: 20px 18px 28px 34px;
-  background-color: #eef0e8;
-  border-top: 1px solid var(--paper-line);
-}
-
-.column .mainColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px 34px 30px 24px;
-}
-
-.column .sectionTitle {
-  font-size: 8.8px;
-  letter-spacing: 0.16em;
-}
-
-.column .entryHead {
-  flex-direction: column;
-  gap: 1px;
-}
-
-.column .entryMeta {
-  align-items: flex-start;
   flex-direction: row;
-  gap: 7px;
-  text-align: left;
-}
-
-.column .entryMeta span + span::before {
-  content: '·';
-  margin-right: 7px;
+  align-items: center;
+  gap: 2px var(--doc-contact-gap);
 }
 
 .column .tags li {
-  background-color: #fffefb;
+  background-color: #eef0e8;
 }
 
 /* ---------------------------------------------------------------- Editorial
    Contemporary professional: oversized serif name, asymmetric header. */
 
 .editorial {
-  --paper-pad: 36px 42px;
-  --paper-accent: #b66b4b;
   font-family: var(--font-body);
 }
 
 .editorial .header {
   align-items: flex-start;
-  padding-bottom: 12px;
   border-bottom: 1px solid var(--paper-ink);
 }
 
 .editorial .name {
-  font-family: var(--font-editorial);
-  font-size: 38px;
+  font-family: 'Times New Roman', Times, serif;
   font-weight: 400;
   line-height: 0.95;
-  letter-spacing: -0.035em;
 }
 
 .editorial .headline {
-  margin-top: 7px;
+  margin-top: 6px;
   font-family: var(--font-display);
-  font-size: 9.5px;
+  font-size: var(--doc-headline-size);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -382,24 +361,22 @@
 }
 
 .editorial .contact {
-  max-width: 230px;
+  flex: 0 0 auto;
+  max-width: 100%;
   justify-content: flex-end;
-  font-size: 8.5px;
   text-align: right;
 }
 
 .editorial .body {
-  gap: 15px;
-  margin-top: 18px;
+  margin-top: calc(var(--doc-section-gap) * 1.35);
 }
 
 .editorial .sectionTitle {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-editorial);
-  font-size: 13px;
-  font-weight: 400;
+  font-family: inherit;
+  font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
   color: var(--paper-ink);
@@ -412,10 +389,6 @@
   background-color: var(--paper-line);
 }
 
-.editorial .entryTitle {
-  font-size: 11.2px;
-}
-
 .editorial .entrySubtitle {
   font-style: normal;
   font-weight: 500;
@@ -426,53 +399,43 @@
    Modern minimal: all-sans, strict alignment, lots of air. */
 
 .grid {
-  --paper-pad: 40px 42px;
-  --paper-accent: #171916;
-  font-family: var(--font-display);
+  font-family: Helvetica, Arial, sans-serif;
 }
 
 .grid .header {
   align-items: flex-start;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--paper-line);
+  gap: var(--doc-header-gap);
+  padding-bottom: 14px;
 }
 
 .grid .name {
-  font-size: 23px;
   font-weight: 600;
-  letter-spacing: -0.035em;
 }
 
 .grid .headline {
-  font-size: 9.5px;
   font-weight: 500;
   color: var(--paper-muted);
 }
 
 .grid .contact {
-  font-size: 8.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
 
 .grid .body {
-  gap: 16px;
-  margin-top: 18px;
+  gap: var(--doc-section-gap);
+  margin-top: calc(var(--doc-section-gap) * 1.3);
 }
 
 .grid .section {
   display: grid;
-  grid-template-columns: 94px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(74px, 0.26fr) minmax(0, 1fr);
+  gap: calc(var(--doc-margin) * 0.3);
 }
 
 .grid .sectionTitle {
   margin: 0;
-  font-size: 8.4px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
   color: var(--paper-muted);
 }
 
@@ -480,15 +443,6 @@
 .grid .tags,
 .grid .entries {
   grid-column: 2;
-}
-
-.grid .entries {
-  gap: 11px;
-}
-
-.grid .entryTitle {
-  font-size: 10.6px;
-  font-weight: 700;
 }
 
 .grid .entrySubtitle {
@@ -504,25 +458,21 @@
    Academic: centred serif header, wide margins, restrained small caps. */
 
 .monograph {
-  --paper-pad: 46px 54px;
-  --paper-accent: #4d4a42;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 .monograph .header {
   align-items: center;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--doc-header-gap);
   padding-bottom: 16px;
   text-align: center;
   border-bottom: 1px solid var(--paper-ink);
 }
 
 .monograph .name {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 24px;
+  font-family: 'Times New Roman', Times, serif;
   font-weight: 400;
-  letter-spacing: 0.04em;
 }
 
 .monograph .headline {
@@ -531,34 +481,21 @@
 
 .monograph .contact {
   justify-content: center;
-  font-size: 8.6px;
 }
 
 .monograph .body {
-  gap: 16px;
-  margin-top: 20px;
+  margin-top: calc(var(--doc-section-gap) * 1.35);
 }
 
 .monograph .sectionTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
+  font-family: 'Times New Roman', Times, serif;
   color: var(--paper-ink);
 }
 
-.monograph .entryTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.monograph .entrySubtitle {
-  font-family: Georgia, 'Times New Roman', serif;
-}
-
+.monograph .entryTitle,
+.monograph .entrySubtitle,
 .monograph .entryMeta {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 .monograph .tags li {
@@ -567,11 +504,11 @@
 
 @media (max-width: 560px) {
   .paper {
-    --paper-pad: 24px 22px;
+    padding: calc(var(--doc-margin) * 0.7) calc(var(--doc-margin) * 0.55);
   }
 
   .column {
-    --paper-pad: 0;
+    padding: 0;
   }
 
   .grid .section {
@@ -590,15 +527,23 @@
   }
 
   .column .sidebar {
-    padding: 18px 22px;
+    padding: calc(var(--doc-margin) * 0.45) calc(var(--doc-margin) * 0.55);
     border-top: 1px solid var(--paper-line);
   }
 
   .column .mainColumn {
-    padding: 18px 22px 26px;
+    padding: calc(var(--doc-margin) * 0.45) calc(var(--doc-margin) * 0.55)
+      calc(var(--doc-margin) * 0.6);
   }
 
   .column .header {
-    padding: 24px 22px 14px;
+    padding: calc(var(--doc-margin) * 0.6) calc(var(--doc-margin) * 0.55)
+      calc(var(--doc-margin) * 0.4);
+  }
+
+  .editorial .contact {
+    max-width: 100%;
+    justify-content: flex-start;
+    text-align: left;
   }
 }

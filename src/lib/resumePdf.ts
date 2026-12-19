@@ -1,4 +1,9 @@
 import type { TemplateId } from '../content/landing';
+import {
+  hexToRgb01,
+  resumeTemplateStyle,
+  type ResumeTemplateStyle,
+} from './resumeLayout';
 import type { ResumeDocument, ResumeEntry, ResumeSection } from './resumeTypes';
 
 /* -------------------------------------------------------------------------- */
@@ -73,7 +78,7 @@ interface WrapOptions {
 }
 
 function wrapText(text: string, { size, font, maxWidth }: WrapOptions): string[] {
-  const safeWidth = maxWidth * 0.97;
+  const safeWidth = maxWidth * 0.965;
   const paragraphs = ascii(text).split(/\r?\n/);
   const lines: string[] = [];
 
@@ -93,7 +98,6 @@ function wrapText(text: string, { size, font, maxWidth }: WrapOptions): string[]
         line = word;
         return;
       }
-      // A single long word (URL, code identifier) is split so nothing clips.
       let chunk = '';
       for (const char of word) {
         if (measure(chunk + char, size, font) > safeWidth && chunk) {
@@ -113,129 +117,55 @@ function wrapText(text: string, { size, font, maxWidth }: WrapOptions): string[]
   return lines;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Template typography                                                        */
-/* -------------------------------------------------------------------------- */
+/** Splits an over-long contact token at punctuation before falling back to characters. */
+function splitLongToken(
+  value: string,
+  size: number,
+  font: FontKey,
+  maxWidth: number,
+): string[] {
+  let remaining = value;
+  const chunks: string[] = [];
+  const safeWidth = maxWidth * 0.965;
 
-interface PdfTemplateStyle {
-  margin: number;
-  nameFamily: 'sans' | 'serif';
-  bodyFamily: 'sans' | 'serif';
-  nameSize: number;
-  headlineSize: number;
-  headingSize: number;
-  bodySize: number;
-  smallSize: number;
-  lineHeight: number;
-  sectionGap: number;
-  entryGap: number;
-  centerHeader: boolean;
-  headingRule: boolean;
-  headingUppercase: boolean;
-  accent: [number, number, number];
+  while (remaining) {
+    if (measure(remaining, size, font) <= safeWidth) {
+      chunks.push(remaining);
+      break;
+    }
+    let cut = remaining.length;
+    while (cut > 1 && measure(remaining.slice(0, cut), size, font) > safeWidth) cut -= 1;
+    const minimum = Math.max(1, Math.floor(cut * 0.55));
+    for (let index = cut; index >= minimum; index -= 1) {
+      if (/[@/._:+-]/.test(remaining[index - 1])) {
+        cut = index;
+        break;
+      }
+    }
+    chunks.push(remaining.slice(0, cut));
+    remaining = remaining.slice(cut);
+  }
+
+  return chunks;
 }
 
-const TEMPLATE_STYLES: Record<TemplateId, PdfTemplateStyle> = {
-  ledger: {
-    margin: 52,
-    nameFamily: 'serif',
-    bodyFamily: 'serif',
-    nameSize: 22,
-    headlineSize: 9.5,
-    headingSize: 9.6,
-    bodySize: 9.4,
-    smallSize: 8.2,
-    lineHeight: 1.34,
-    sectionGap: 9,
-    entryGap: 7,
-    centerHeader: false,
-    headingRule: true,
-    headingUppercase: true,
-    accent: [0.09, 0.1, 0.09],
-  },
-  column: {
-    margin: 48,
-    nameFamily: 'sans',
-    bodyFamily: 'sans',
-    nameSize: 25,
-    headlineSize: 9.5,
-    headingSize: 8.8,
-    bodySize: 9.1,
-    smallSize: 8,
-    lineHeight: 1.35,
-    sectionGap: 10,
-    entryGap: 7,
-    centerHeader: false,
-    headingRule: false,
-    headingUppercase: true,
-    accent: [0.25, 0.36, 0.29],
-  },
-  editorial: {
-    margin: 54,
-    nameFamily: 'serif',
-    bodyFamily: 'sans',
-    nameSize: 31,
-    headlineSize: 9.2,
-    headingSize: 11,
-    bodySize: 9.2,
-    smallSize: 8,
-    lineHeight: 1.38,
-    sectionGap: 10,
-    entryGap: 7,
-    centerHeader: false,
-    headingRule: true,
-    headingUppercase: false,
-    accent: [0.71, 0.42, 0.29],
-  },
-  grid: {
-    margin: 54,
-    nameFamily: 'sans',
-    bodyFamily: 'sans',
-    nameSize: 20,
-    headlineSize: 9,
-    headingSize: 8.2,
-    bodySize: 9.1,
-    smallSize: 8,
-    lineHeight: 1.38,
-    sectionGap: 11,
-    entryGap: 8,
-    centerHeader: false,
-    headingRule: true,
-    headingUppercase: true,
-    accent: [0.09, 0.1, 0.09],
-  },
-  monograph: {
-    margin: 62,
-    nameFamily: 'serif',
-    bodyFamily: 'serif',
-    nameSize: 20,
-    headlineSize: 9.2,
-    headingSize: 9.2,
-    bodySize: 9.3,
-    smallSize: 8.1,
-    lineHeight: 1.4,
-    sectionGap: 11,
-    entryGap: 8,
-    centerHeader: true,
-    headingRule: false,
-    headingUppercase: true,
-    accent: [0.3, 0.29, 0.26],
-  },
-};
+/* -------------------------------------------------------------------------- */
+/* Fonts and colours                                                          */
+/* -------------------------------------------------------------------------- */
 
-function bodyFont(style: PdfTemplateStyle): FontKey {
+function bodyFont(style: ResumeTemplateStyle): FontKey {
   return style.bodyFamily === 'serif' ? 'serif' : 'sans';
 }
 
-function boldFont(style: PdfTemplateStyle): FontKey {
+function boldFont(style: ResumeTemplateStyle): FontKey {
   return style.bodyFamily === 'serif' ? 'serifBold' : 'sansBold';
 }
 
-function italicFont(style: PdfTemplateStyle): FontKey {
+function italicFont(style: ResumeTemplateStyle): FontKey {
   return style.bodyFamily === 'serif' ? 'serifItalic' : 'sansItalic';
 }
 
-function nameFont(style: PdfTemplateStyle): FontKey {
+function nameFont(style: ResumeTemplateStyle): FontKey {
   return style.nameFamily === 'serif' ? 'serifBold' : 'sansBold';
 }
 
@@ -256,12 +186,28 @@ interface PdfPage {
   links: LinkAnnotation[];
 }
 
+interface ContactItem {
+  value: string;
+  href?: string;
+  width: number;
+}
+
+interface ParagraphOptions {
+  font?: FontKey;
+  size?: number;
+  indent?: number;
+  color?: [number, number, number];
+  link?: string;
+  lineHeight?: number;
+  align?: 'left' | 'center' | 'right';
+}
+
 class ResumeLayout {
-  readonly style: PdfTemplateStyle;
+  readonly style: ResumeTemplateStyle;
   readonly pages: PdfPage[] = [];
   y = 0;
 
-  constructor(style: PdfTemplateStyle) {
+  constructor(style: ResumeTemplateStyle) {
     this.style = style;
     this.newPage();
   }
@@ -274,17 +220,24 @@ class ResumeLayout {
     return this.pages[this.pages.length - 1];
   }
 
+  get accent(): [number, number, number] {
+    return hexToRgb01(this.style.accent);
+  }
+
   newPage() {
     this.pages.push({ commands: [], links: [] });
     this.y = this.style.margin;
+  }
+
+  trimTrailingEmptyPages() {
+    while (this.pages.length > 1 && this.page.commands.length === 0) this.pages.pop();
   }
 
   ensure(space: number) {
     if (this.y + space > PAGE_HEIGHT - this.style.margin) this.newPage();
   }
 
-  move(space: number) {
-    this.ensure(space);
+  advance(space: number) {
     this.y += space;
   }
 
@@ -298,7 +251,11 @@ class ResumeLayout {
   ) {
     const baseline = PAGE_HEIGHT - yTop - size;
     this.page.commands.push(
-      `BT /${FONT_RESOURCE[font]} ${number(size)} Tf ${number(color[0])} ${number(color[1])} ${number(color[2])} rg 1 0 0 1 ${number(x)} ${number(baseline)} Tm ${pdfString(text)} Tj ET`,
+      `BT /${FONT_RESOURCE[font]} ${number(size)} Tf ${number(color[0])} ${number(
+        color[1],
+      )} ${number(color[2])} rg 1 0 0 1 ${number(x)} ${number(baseline)} Tm ${pdfString(
+        text,
+      )} Tj ET`,
     );
   }
 
@@ -315,52 +272,51 @@ class ResumeLayout {
 
   rule(yTop: number, color: [number, number, number], width = 0.6) {
     this.page.commands.push(
-      `q ${number(color[0])} ${number(color[1])} ${number(color[2])} RG ${number(width)} w ${number(this.style.margin)} ${number(PAGE_HEIGHT - yTop)} m ${number(PAGE_WIDTH - this.style.margin)} ${number(PAGE_HEIGHT - yTop)} l S Q`,
+      `q ${number(color[0])} ${number(color[1])} ${number(color[2])} RG ${number(
+        width,
+      )} w ${number(this.style.margin)} ${number(PAGE_HEIGHT - yTop)} m ${number(
+        PAGE_WIDTH - this.style.margin,
+      )} ${number(PAGE_HEIGHT - yTop)} l S Q`,
     );
   }
 
-  paragraph(
-    text: string,
-    options: {
-      font?: FontKey;
-      size?: number;
-      indent?: number;
-      color?: [number, number, number];
-      link?: string;
-      lineHeight?: number;
-    } = {},
-  ) {
+  paragraph(text: string, options: ParagraphOptions = {}) {
     const clean = text.trim();
     if (!clean) return;
     const font = options.font ?? bodyFont(this.style);
     const size = options.size ?? this.style.bodySize;
     const indent = options.indent ?? 0;
     const lineHeight = (options.lineHeight ?? this.style.lineHeight) * size;
-    const lines = wrapText(clean, { size, font, maxWidth: this.contentWidth - indent });
+    const align = options.align ?? 'left';
+    const lines = wrapText(clean, {
+      size,
+      font,
+      maxWidth: this.contentWidth - indent,
+    });
 
     for (const line of lines) {
       this.ensure(lineHeight);
-      this.drawText(line, this.style.margin + indent, this.y, font, size, options.color);
-      if (options.link) {
-        this.addLink(
-          this.style.margin + indent,
-          this.y,
-          measure(line, size, font),
-          size,
-          options.link,
-        );
-      }
+      const width = measure(line, size, font);
+      const x =
+        align === 'center'
+          ? this.style.margin + (this.contentWidth - width) / 2
+          : align === 'right'
+            ? PAGE_WIDTH - this.style.margin - width
+            : this.style.margin + indent;
+      this.drawText(line, x, this.y, font, size, options.color);
+      if (options.link) this.addLink(x, this.y, width, size, options.link);
       this.y += lineHeight;
     }
   }
 
   heading(title: string) {
     const style = this.style;
-    this.ensure(style.headingSize * 2.4);
-    this.y += 2;
+    // Keep the heading with at least two lines of the following content.
+    this.ensure(style.headingSize * style.headingLineHeight + style.bodySize * 3);
+    this.y += 1;
     const text = style.headingUppercase ? title.toUpperCase() : title;
-    this.drawText(text, style.margin, this.y, boldFont(style), style.headingSize, style.accent);
-    this.y += style.headingSize * 1.35;
+    this.drawText(text, style.margin, this.y, boldFont(style), style.headingSize, this.accent);
+    this.y += style.headingSize * style.headingLineHeight;
     if (style.headingRule) {
       this.rule(this.y - 1, [0.82, 0.81, 0.76], 0.55);
       this.y += 4;
@@ -370,28 +326,30 @@ class ResumeLayout {
   }
 
   sectionGap() {
-    this.y += this.style.sectionGap;
+    this.advance(this.style.sectionGap);
   }
 
   entryGap() {
-    this.y += this.style.entryGap;
+    this.advance(this.style.entryGap);
   }
 
   titleLine(title: string, meta: string) {
     const style = this.style;
-    const size = style.bodySize + 1.1;
+    const size = style.entryTitleSize;
     const font = boldFont(style);
     const metaFont = bodyFont(style);
-    const metaSize = style.smallSize;
+    const metaSize = style.metaSize;
     const metaWidth = meta ? measure(meta, metaSize, metaFont) : 0;
-    const metaOnFirstLine = Boolean(meta) && metaWidth <= this.contentWidth * 0.5;
+    const metaOnFirstLine = Boolean(meta) && metaWidth <= this.contentWidth * 0.55;
     const titleWidth = metaOnFirstLine
-      ? Math.max(60, this.contentWidth - metaWidth - 12)
+      ? Math.max(80, this.contentWidth - metaWidth - 14)
       : this.contentWidth;
     const lines = wrapText(title, { size, font, maxWidth: titleWidth });
-    const lineHeight = size * 1.32;
+    const lineHeight = size * style.entryLineHeight;
 
-    this.ensure(lineHeight * Math.max(1, lines.length));
+    this.ensure(
+      lineHeight * Math.max(1, lines.length) + (meta && !metaOnFirstLine ? metaSize * 1.5 : 0),
+    );
     lines.forEach((line, index) => {
       this.drawText(line, style.margin, this.y, font, size);
       if (index === 0 && metaOnFirstLine) {
@@ -413,8 +371,9 @@ class ResumeLayout {
     if (!text.trim()) return;
     this.paragraph(text, {
       font: italicFont(this.style),
-      size: this.style.bodySize,
+      size: this.style.subtitleSize,
       color: [0.36, 0.36, 0.32],
+      lineHeight: 1.4,
     });
   }
 
@@ -424,7 +383,7 @@ class ResumeLayout {
     const style = this.style;
     const size = style.bodySize;
     const font = bodyFont(style);
-    const indent = 12;
+    const indent = style.bulletIndent;
     const lineHeight = style.lineHeight * size;
     const lines = wrapText(clean, { size, font, maxWidth: this.contentWidth - indent });
 
@@ -432,7 +391,7 @@ class ResumeLayout {
     lines.forEach((line, index) => {
       this.ensure(lineHeight);
       if (index === 0) {
-        this.drawText('-', style.margin + 2, this.y, font, size, style.accent);
+        this.drawText('-', style.margin + 2, this.y, font, size, this.accent);
       }
       this.drawText(line, style.margin + indent, this.y, font, size);
       this.y += lineHeight;
@@ -441,40 +400,83 @@ class ResumeLayout {
 
   tags(values: string[]) {
     if (!values.length) return;
-    this.paragraph(values.join('  ·  '), { size: this.style.bodySize });
+    this.paragraph(values.join('  ·  '));
   }
 
-  contact(
-    items: { value: string; href?: string }[],
-  ) {
+  contact(items: { value: string; href?: string }[]) {
+    if (!items.length) return;
     const style = this.style;
-    const size = style.smallSize;
+    const size = style.contactSize;
     const font = bodyFont(style);
-    const gap = 11;
-    const total = items.reduce(
-      (sum, item) => sum + measure(item.value, size, font) + gap,
-      -gap,
-    );
-    const centered = style.centerHeader && total <= this.contentWidth;
-    let x = centered ? (PAGE_WIDTH - total) / 2 : style.margin;
-    let y = this.y;
-    const lineHeight = size * 1.5;
+    const gap = style.contactGap;
+    const lineHeight = size * 1.55;
+    const prepared: ContactItem[] = items.map((item) => ({
+      ...item,
+      width: measure(item.value, size, font),
+    }));
 
-    for (const item of items) {
-      const width = measure(item.value, size, font);
-      if (x + width > PAGE_WIDTH - style.margin) {
-        x = style.margin;
-        y += lineHeight;
+    const lines: ContactItem[][] = [];
+    let line: ContactItem[] = [];
+    let lineWidth = 0;
+
+    const flush = () => {
+      if (line.length) lines.push(line);
+      line = [];
+      lineWidth = 0;
+    };
+
+    for (const item of prepared) {
+      if (item.width > this.contentWidth) {
+        flush();
+        const chunks = splitLongToken(item.value, size, font, this.contentWidth);
+        chunks.forEach((chunk, index) => {
+          const chunkItem: ContactItem = {
+            value: chunk,
+            href: item.href,
+            width: measure(chunk, size, font),
+          };
+          if (index === chunks.length - 1) {
+            line = [chunkItem];
+            lineWidth = chunkItem.width;
+          } else {
+            lines.push([chunkItem]);
+          }
+        });
+        continue;
       }
-      this.drawText(item.value, x, y, font, size, [0.36, 0.36, 0.32]);
-      if (item.href) this.addLink(x, y, width, size, item.href);
-      x += width;
-      if (item !== items[items.length - 1]) {
-        this.drawText('·', x + gap / 2 - 2, y, font, size, [0.6, 0.6, 0.55]);
-        x += gap;
+
+      const addition = line.length ? gap + item.width : item.width;
+      if (line.length && lineWidth + addition > this.contentWidth) {
+        flush();
       }
+      line.push(item);
+      lineWidth += line.length === 1 ? item.width : gap + item.width;
     }
-    this.y = y + lineHeight;
+    flush();
+
+    for (const contactLine of lines) {
+      this.ensure(lineHeight);
+      const total =
+        contactLine.reduce((sum, item) => sum + item.width, 0) +
+        gap * Math.max(0, contactLine.length - 1);
+      let x =
+        style.contactAlign === 'center'
+          ? (PAGE_WIDTH - total) / 2
+          : style.contactAlign === 'right'
+            ? PAGE_WIDTH - style.margin - total
+            : style.margin;
+
+      contactLine.forEach((item, index) => {
+        this.drawText(item.value, x, this.y, font, size, [0.36, 0.36, 0.32]);
+        if (item.href) this.addLink(x, this.y, item.width, size, item.href);
+        x += item.width;
+        if (index < contactLine.length - 1) {
+          this.drawText('·', x + gap / 2 - 2, this.y, font, size, [0.6, 0.6, 0.55]);
+          x += gap;
+        }
+      });
+      this.y += lineHeight;
+    }
   }
 }
 
@@ -490,8 +492,60 @@ function href(value: string, kind: 'url' | 'email' | 'phone' = 'url'): string {
   return /^[a-z][a-z0-9+.-]*:/i.test(clean) ? clean : `https://${clean}`;
 }
 
+function estimateEntryHeight(entry: ResumeEntry, style: ResumeTemplateStyle): number {
+  const titleFont = boldFont(style);
+  const bodySize = style.bodySize;
+  const meta = [entry.location, entry.date].filter(Boolean).join(' · ');
+  const metaWidth = meta ? measure(meta, style.metaSize, bodyFont(style)) : 0;
+  const titleWidth =
+    metaWidth <= (PAGE_WIDTH - style.margin * 2) * 0.55
+      ? PAGE_WIDTH - style.margin * 2 - metaWidth - 14
+      : PAGE_WIDTH - style.margin * 2;
+
+  let height = 0;
+  height +=
+    wrapText(entry.title || entry.subtitle, {
+      size: style.entryTitleSize,
+      font: titleFont,
+      maxWidth: Math.max(80, titleWidth),
+    }).length * style.entryTitleSize * style.entryLineHeight;
+  if (!entry.title && entry.subtitle) {
+    // Subtitle already used as the title line.
+  } else if (entry.subtitle) {
+    height +=
+      wrapText(entry.subtitle, {
+        size: style.subtitleSize,
+        font: italicFont(style),
+        maxWidth: PAGE_WIDTH - style.margin * 2,
+      }).length * style.subtitleSize * 1.4;
+  }
+  if (entry.summary) {
+    height +=
+      wrapText(entry.summary, {
+        size: bodySize,
+        font: bodyFont(style),
+        maxWidth: PAGE_WIDTH - style.margin * 2,
+      }).length * bodySize * style.lineHeight;
+  }
+  for (const bullet of entry.bullets) {
+    height +=
+      wrapText(bullet, {
+        size: bodySize,
+        font: bodyFont(style),
+        maxWidth: PAGE_WIDTH - style.margin * 2 - style.bulletIndent,
+      }).length * bodySize * style.lineHeight;
+  }
+  if (entry.url) height += style.metaSize * 1.4;
+  return height;
+}
+
 function renderEntry(layout: ResumeLayout, entry: ResumeEntry) {
   if (!entry.title && !entry.subtitle && !entry.summary && entry.bullets.length === 0) return;
+  const estimated = estimateEntryHeight(entry, layout.style);
+  const pageCapacity = PAGE_HEIGHT - layout.style.margin * 2;
+  // Short entries are never split. Very long ones may continue on the next page.
+  layout.ensure(Math.min(estimated + 4, pageCapacity * 0.55));
+
   const meta = [entry.location, entry.date].filter(Boolean).join(' · ');
   layout.titleLine(entry.title || entry.subtitle, meta);
   if (entry.title && entry.subtitle) layout.subtitle(entry.subtitle);
@@ -499,9 +553,9 @@ function renderEntry(layout: ResumeLayout, entry: ResumeEntry) {
   for (const bullet of entry.bullets) layout.bullet(bullet);
   if (entry.url) {
     layout.paragraph(entry.url.replace(/^https?:\/\//i, ''), {
-      size: layout.style.smallSize,
+      size: layout.style.metaSize,
       link: href(entry.url),
-      color: layout.style.accent,
+      color: layout.accent,
     });
   }
   layout.entryGap();
@@ -521,16 +575,16 @@ function renderSection(layout: ResumeLayout, section: ResumeSection) {
   layout.sectionGap();
 }
 
-function renderDocument(document: ResumeDocument, style: PdfTemplateStyle): ResumeLayout {
+function renderDocument(document: ResumeDocument, style: ResumeTemplateStyle): ResumeLayout {
   const layout = new ResumeLayout(style);
   const contact = document.contact;
+  const centered = style.headerLayout === 'centered';
 
-  const name = contact.fullName || 'Resume';
-  layout.ensure(style.nameSize * 1.4);
-  layout.paragraph(name, {
+  layout.paragraph(contact.fullName || 'Resume', {
     font: nameFont(style),
     size: style.nameSize,
     lineHeight: 1.05,
+    align: centered ? 'center' : 'left',
   });
 
   if (contact.headline) {
@@ -538,6 +592,7 @@ function renderDocument(document: ResumeDocument, style: PdfTemplateStyle): Resu
       size: style.headlineSize,
       color: [0.36, 0.36, 0.32],
       lineHeight: 1.5,
+      align: centered ? 'center' : 'left',
     });
   }
 
@@ -551,15 +606,16 @@ function renderDocument(document: ResumeDocument, style: PdfTemplateStyle): Resu
   ].filter((item) => item.value.trim());
 
   if (contactItems.length) {
-    layout.move(3);
+    layout.advance(3);
     layout.contact(contactItems);
   }
 
-  layout.move(8);
-  layout.rule(layout.y, [0.82, 0.81, 0.76], 0.6);
-  layout.move(6);
+  layout.advance(8);
+  if (style.headerRule) layout.rule(layout.y, [0.82, 0.81, 0.76], 0.6);
+  layout.advance(7);
 
   for (const section of document.sections) renderSection(layout, section);
+  layout.trimTrailingEmptyPages();
   return layout;
 }
 
@@ -567,8 +623,13 @@ function renderDocument(document: ResumeDocument, style: PdfTemplateStyle): Resu
 /* PDF file assembly                                                          */
 /* -------------------------------------------------------------------------- */
 
+export function countResumePdfPages(document: ResumeDocument, templateId: TemplateId): number {
+  const layout = renderDocument(document, resumeTemplateStyle(templateId));
+  return layout.pages.length;
+}
+
 export function buildResumePdf(document: ResumeDocument, templateId: TemplateId): Uint8Array {
-  const style = TEMPLATE_STYLES[templateId] ?? TEMPLATE_STYLES.ledger;
+  const style = resumeTemplateStyle(templateId);
   const layout = renderDocument(document, style);
 
   const objects: string[] = [];

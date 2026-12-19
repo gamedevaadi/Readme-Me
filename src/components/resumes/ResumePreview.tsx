@@ -1,8 +1,18 @@
-import type { Ref } from 'react';
+import { Fragment, type Ref } from 'react';
 import type { TemplateId } from '../../content/landing';
 import { cx } from '../../lib/cx';
+import { resumeStyleVariables, resumeTemplateStyle } from '../../lib/resumeLayout';
 import type { ResumeDocument, ResumeEntry, ResumeSection } from '../../lib/resumeTypes';
 import styles from './ResumePreview.module.css';
+
+function breakable(value: string) {
+  return value.split(/([@/._-])/).map((part, index) => (
+    <Fragment key={`${part}-${index}`}>
+      {part}
+      {index % 2 === 1 ? <wbr /> : null}
+    </Fragment>
+  ));
+}
 
 function toHref(value: string, kind: 'url' | 'email' | 'phone' = 'url'): string {
   const clean = value.trim();
@@ -14,11 +24,15 @@ function toHref(value: string, kind: 'url' | 'email' | 'phone' = 'url'): string 
 
 function ContactItem({ value, kind }: { value: string; kind?: 'url' | 'email' | 'phone' }) {
   if (!value.trim()) return null;
-  if (!kind) return <li>{value}</li>;
+  const long = value.length > 38;
+  const content = long ? breakable(value) : value;
+  if (!kind) {
+    return <li className={cx(styles.contactItem, long && styles.contactLong)}>{content}</li>;
+  }
   return (
-    <li>
+    <li className={cx(styles.contactItem, long && styles.contactLong)}>
       <a href={toHref(value, kind)} target={kind === 'url' ? '_blank' : undefined} rel="noreferrer">
-        {value}
+        {content}
       </a>
     </li>
   );
@@ -33,8 +47,8 @@ function EntryBlock({ entry }: { entry: ResumeEntry }) {
           {entry.subtitle ? <p className={styles.entrySubtitle}>{entry.subtitle}</p> : null}
         </div>
         <div className={styles.entryMeta}>
-          {entry.location ? <span>{entry.location}</span> : null}
-          {entry.date ? <span>{entry.date}</span> : null}
+          {entry.location ? <span className={styles.entryLocation}>{entry.location}</span> : null}
+          {entry.date ? <span className={styles.entryDate}>{entry.date}</span> : null}
         </div>
       </div>
       {entry.summary ? <p className={styles.entrySummary}>{entry.summary}</p> : null}
@@ -99,15 +113,7 @@ interface ResumePreviewProps {
  */
 export function ResumePreview({ document, templateId, paperRef }: ResumePreviewProps) {
   const { contact, sections } = document;
-  const sidebarTypes = new Set<ResumeSection['type']>([
-    'skills',
-    'education',
-    'certifications',
-    'achievements',
-  ]);
-  const isColumn = templateId === 'column';
-  const sidebar = isColumn ? sections.filter((section) => sidebarTypes.has(section.type)) : [];
-  const main = isColumn ? sections.filter((section) => !sidebarTypes.has(section.type)) : sections;
+  const style = resumeTemplateStyle(templateId);
 
   const contactItems = [
     { value: contact.email, kind: 'email' as const },
@@ -122,6 +128,7 @@ export function ResumePreview({ document, templateId, paperRef }: ResumePreviewP
     <article
       ref={paperRef}
       className={cx(styles.paper, styles[templateId])}
+      style={resumeStyleVariables(style)}
       aria-label="Resume preview"
     >
       <header className={styles.header}>
@@ -140,26 +147,11 @@ export function ResumePreview({ document, templateId, paperRef }: ResumePreviewP
         ) : null}
       </header>
 
-      {isColumn ? (
-        <div className={styles.columnLayout}>
-          <aside className={styles.sidebar}>
-            {sidebar.map((section) => (
-              <SectionBlock key={section.id} section={section} />
-            ))}
-          </aside>
-          <div className={styles.mainColumn}>
-            {main.map((section) => (
-              <SectionBlock key={section.id} section={section} />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className={styles.body}>
-          {sections.map((section) => (
-            <SectionBlock key={section.id} section={section} />
-          ))}
-        </div>
-      )}
+      <div className={styles.body}>
+        {sections.map((section) => (
+          <SectionBlock key={section.id} section={section} />
+        ))}
+      </div>
     </article>
   );
 }

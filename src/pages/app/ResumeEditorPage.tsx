@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../../auth/auth-context';
 import { ResumeDetailsFields } from '../../components/resumes/ResumeDetailsFields';
@@ -19,7 +19,7 @@ import { usePageTitle } from '../../hooks/usePageTitle';
 import { cx } from '../../lib/cx';
 import type { Json, ResumeRow, ResumeStatus } from '../../lib/database.types';
 import { getCareerProfile } from '../../lib/profile';
-import { downloadResumePdf } from '../../lib/resumePdf';
+import { downloadResumePdf, countResumePdfPages } from '../../lib/resumePdf';
 import {
   generateResumeDocument,
   resumeDocumentFromJson,
@@ -102,10 +102,12 @@ export function ResumeEditorPage() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
 
-  const [pageCount, setPageCount] = useState(1);
-  const paperRef = useRef<HTMLElement>(null);
-
   usePageTitle(resume ? `Edit ${resume.title}` : 'Edit resume');
+
+  const pageCount = useMemo(
+    () => (document ? countResumePdfPages(document, details.templateId) : 1),
+    [document, details.templateId],
+  );
 
   useEffect(() => {
     if (!userId || !resumeId) return;
@@ -168,23 +170,6 @@ export function ResumeEditorPage() {
     window.addEventListener('beforeunload', onBeforeUnload);
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, [dirty]);
-
-  // Measure the continuous A4 preview to report a realistic page count.
-  useEffect(() => {
-    const element = paperRef.current;
-    if (!element) return;
-    const measure = () => {
-      const width = element.clientWidth;
-      if (!width) return;
-      const pageHeight = width * (297 / 210);
-      const pages = Math.max(1, Math.ceil(element.scrollHeight / pageHeight - 0.02));
-      setPageCount(pages);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [document, details.templateId]);
 
   function retryLoad() {
     setLoadStatus('loading');
@@ -511,11 +496,7 @@ export function ResumeEditorPage() {
 
             <div className={styles.previewStage}>
               {document ? (
-                <ResumePreview
-                  document={document}
-                  templateId={details.templateId}
-                  paperRef={paperRef}
-                />
+                <ResumePreview document={document} templateId={details.templateId} />
               ) : null}
             </div>
 
